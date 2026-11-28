@@ -248,11 +248,16 @@
             <input type="date" id="plantLastWater" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
           </div>
           <div>
-            <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Vaso Vinculado</label>
-            <select id="plantPotSelect" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest">
-              <option value="">— Sem vaso vinculado —</option>
-            </select>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Última Adubação</label>
+            <input type="date" id="plantLastFert" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
           </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Vaso Vinculado</label>
+          <select id="plantPotSelect" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest">
+            <option value="">— Sem vaso vinculado —</option>
+          </select>
         </div>
 
         <div>
@@ -424,20 +429,70 @@
       return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
-    function getWaterStatus(lastWater, intervalDays) {
-      if (!lastWater) return { label: 'Rega pendente', badgeClass: 'bg-red-700 text-white', nextText: 'Hoje' };
-      const last = new Date(lastWater + 'T12:00:00');
+    function getCareProgress(lastDateISO, intervalDays, type = 'water') {
+      const interval = Math.max(1, Number(intervalDays || (type === 'water' ? 5 : 30)));
+      const okBarColor = type === 'water' ? 'bg-forest' : 'bg-clay';
+
+      if (!lastDateISO) {
+        return {
+          label: type === 'water' ? 'Pendente' : 'Sem registro',
+          badgeClass: 'bg-red-700 text-white',
+          nextText: 'Hoje',
+          percent: 100,
+          barColor: 'bg-red-700',
+          shortLabel: type === 'water' ? 'Hoje' : 'Pendente'
+        };
+      }
+
+      const last = new Date(lastDateISO + 'T12:00:00');
       const next = new Date(last);
-      next.setDate(next.getDate() + Number(intervalDays || 5));
+      next.setDate(next.getDate() + interval);
       const now = new Date();
       now.setHours(12, 0, 0, 0);
+
+      const elapsed = Math.max(0, Math.round((now - last) / (1000 * 60 * 60 * 24)));
       const diff = Math.round((next - now) / (1000 * 60 * 60 * 24));
       const nextISO = next.toISOString().split('T')[0];
+      const percent = Math.min(100, Math.max(8, Math.round((elapsed / interval) * 100)));
 
-      if (diff < 0) return { label: `Atrasada · ${Math.abs(diff)}d`, badgeClass: 'bg-red-700 text-white', nextText: formatDateBR(nextISO) };
-      if (diff === 0) return { label: 'Regar Hoje', badgeClass: 'bg-amber-600 text-white', nextText: 'Hoje' };
-      if (diff === 1) return { label: 'Regar Amanhã', badgeClass: 'bg-amber-600 text-white', nextText: 'Amanhã' };
-      return { label: `Em ${diff} dias`, badgeClass: 'bg-paper/95 text-ink border border-line', nextText: formatDateBR(nextISO) };
+      if (diff < 0) {
+        return {
+          label: `Atrasada · ${Math.abs(diff)}d`,
+          badgeClass: 'bg-red-700 text-white',
+          nextText: formatDateBR(nextISO),
+          percent: 100,
+          barColor: 'bg-red-700',
+          shortLabel: `-${Math.abs(diff)}d`
+        };
+      }
+      if (diff === 0) {
+        return {
+          label: type === 'water' ? 'Regar Hoje' : 'Adubar Hoje',
+          badgeClass: 'bg-amber-600 text-white',
+          nextText: 'Hoje',
+          percent: 100,
+          barColor: 'bg-amber-600',
+          shortLabel: 'Hoje'
+        };
+      }
+      if (diff === 1) {
+        return {
+          label: type === 'water' ? 'Regar Amanhã' : 'Amanhã',
+          badgeClass: 'bg-amber-600 text-white',
+          nextText: 'Amanhã',
+          percent,
+          barColor: 'bg-amber-600',
+          shortLabel: '1d'
+        };
+      }
+      return {
+        label: `Em ${diff} dias`,
+        badgeClass: 'bg-paper/95 text-ink border border-line',
+        nextText: formatDateBR(nextISO),
+        percent,
+        barColor: okBarColor,
+        shortLabel: `${diff}d`
+      };
     }
 
     function compressImage(file, maxWidth = 760, quality = 0.74) {
@@ -525,53 +580,64 @@
       }
 
       grid.innerHTML = plants.map(p => {
-        const st = getWaterStatus(p.lastWater, p.waterDays);
+        const waterSt = getCareProgress(p.lastWater, p.waterDays, 'water');
+        const fertSt = getCareProgress(p.lastFert, p.fertDays, 'fert');
         const pot = pots.find(v => v.id === p.potId);
         const potLabel = pot ? `${pot.name}` : 'Sem vaso';
 
         return `
-          <article class="bg-white border border-line flex flex-col justify-between transition-shadow duration-200 hover:shadow-md">
+          <article data-card-id="${p.id}" title="Abrir diário e análise de ${p.name}" class="group cursor-pointer bg-white border border-line hover:border-ink/40 flex flex-col justify-between transition-all duration-200 hover:shadow-md">
             <div>
               <div class="relative aspect-[4/3] w-full bg-stone border-b border-line overflow-hidden flex items-center justify-center">
-                <span class="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.12em] font-medium ${st.badgeClass}">
-                  ${st.label}
+                <span class="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.12em] font-medium ${waterSt.badgeClass}">
+                  ${waterSt.label}
                 </span>
                 ${p.photo
-                  ? `<img src="${p.photo}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />`
+                  ? `<img src="${p.photo}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />`
                   : `<span class="font-serif italic text-sm sm:text-lg text-muted/70 px-2 text-center">Sem foto</span>`
                 }
               </div>
 
               <div class="p-3 sm:p-5">
-                <h3 class="font-serif text-lg sm:text-2xl font-semibold text-ink leading-tight truncate">${p.name}</h3>
+                <h3 class="font-serif text-lg sm:text-2xl font-semibold text-ink group-hover:text-forest transition-colors leading-tight truncate">${p.name}</h3>
                 <p class="font-serif italic text-xs sm:text-sm text-muted mt-0.5 truncate">${p.species || 'Espécie não especificada'}</p>
 
-                <dl class="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-line space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs">
-                  <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-                    <dt class="text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-muted">Próxima Rega</dt>
-                    <dd class="font-medium text-ink">${st.nextText} <span class="text-muted font-normal">(${p.waterDays}d)</span></dd>
+                <!-- Barras de Ciclo: Rega e Adubação -->
+                <div class="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-line space-y-2.5">
+                  <div>
+                    <div class="flex justify-between items-center text-[9px] sm:text-[10px] uppercase tracking-[0.08em] mb-1">
+                      <span class="text-muted font-medium">Rega (${p.waterDays}d)</span>
+                      <span class="text-ink font-semibold">${waterSt.shortLabel}</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-stone overflow-hidden">
+                      <div class="h-full ${waterSt.barColor} transition-all duration-300" style="width: ${waterSt.percent}%"></div>
+                    </div>
                   </div>
-                  <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-                    <dt class="text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-muted">Última Rega</dt>
-                    <dd class="text-ink">${formatDateBR(p.lastWater)}</dd>
+
+                  <div>
+                    <div class="flex justify-between items-center text-[9px] sm:text-[10px] uppercase tracking-[0.08em] mb-1">
+                      <span class="text-muted font-medium">Adubação (${p.fertDays || 30}d)</span>
+                      <span class="text-ink font-semibold">${fertSt.shortLabel}</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-stone overflow-hidden">
+                      <div class="h-full ${fertSt.barColor} transition-all duration-300" style="width: ${fertSt.percent}%"></div>
+                    </div>
                   </div>
-                  <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-                    <dt class="text-[9px] sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-muted">Vaso Atual</dt>
-                    <dd class="text-ink font-medium truncate">${potLabel}</dd>
+
+                  <div class="flex justify-between items-center pt-1 text-[10px] sm:text-xs">
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.1em] text-muted">Vaso</span>
+                    <span class="text-ink font-medium truncate max-w-[65%] text-right">${potLabel}</span>
                   </div>
-                </dl>
+                </div>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-line bg-paper/50">
-              <button type="button" data-action="water" data-id="${p.id}" class="py-2 sm:py-2.5 border-r border-b sm:border-b-0 border-line text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-forest hover:bg-forest hover:text-white transition-colors">
+            <div class="grid grid-cols-3 border-t border-line bg-paper/50">
+              <button type="button" data-action="water" data-id="${p.id}" class="py-2 sm:py-2.5 border-r border-line text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-forest hover:bg-forest hover:text-white transition-colors">
                 Regar
               </button>
-              <button type="button" data-action="fertilize" data-id="${p.id}" class="py-2 sm:py-2.5 sm:border-r border-b sm:border-b-0 border-line text-[9px] sm:text-[10px] uppercase tracking-wider font-medium text-muted hover:text-ink hover:bg-stone transition-colors">
+              <button type="button" data-action="fertilize" data-id="${p.id}" class="py-2 sm:py-2.5 border-r border-line text-[9px] sm:text-[10px] uppercase tracking-wider font-medium text-muted hover:text-ink hover:bg-stone transition-colors">
                 Adubar
-              </button>
-              <button type="button" data-action="history" data-id="${p.id}" class="py-2 sm:py-2.5 border-r border-line text-[9px] sm:text-[10px] uppercase tracking-wider font-medium text-muted hover:text-ink hover:bg-stone transition-colors">
-                Diário
               </button>
               <button type="button" data-action="edit-plant" data-id="${p.id}" class="py-2 sm:py-2.5 text-[9px] sm:text-[10px] uppercase tracking-wider font-medium text-muted hover:text-ink hover:bg-stone transition-colors">
                 Editar
@@ -668,11 +734,13 @@
           document.getElementById('plantWaterDays').value = p.waterDays || 5;
           document.getElementById('plantFertDays').value = p.fertDays || 30;
           document.getElementById('plantLastWater').value = p.lastWater || '';
+          document.getElementById('plantLastFert').value = p.lastFert || '';
           document.getElementById('plantPotSelect').value = p.potId || '';
           document.getElementById('plantNotes').value = p.notes || '';
         }
       } else {
         document.getElementById('plantLastWater').value = todayISO();
+        document.getElementById('plantLastFert').value = todayISO();
       }
 
       openModal('plantModal');
@@ -726,7 +794,8 @@
           }
           <div class="space-y-1.5 text-xs flex-1">
             <p class="font-serif italic text-base text-ink">${p.species || 'Espécie não especificada'}</p>
-            <p class="text-muted">Rega: a cada <strong class="text-ink">${p.waterDays} dias</strong> · Última: <strong class="text-ink">${formatDateBR(p.lastWater)}</strong></p>
+            <p class="text-muted">Rega: a cada <strong class="text-ink">${p.waterDays}d</strong> (última: <strong class="text-ink">${formatDateBR(p.lastWater)}</strong>)</p>
+            <p class="text-muted">Adubação: a cada <strong class="text-ink">${p.fertDays || 30}d</strong> (última: <strong class="text-ink">${formatDateBR(p.lastFert)}</strong>)</p>
             <p class="text-muted">Vaso: <strong class="text-ink">${pot ? `${pot.name} (${pot.material})` : 'Sem vaso vinculado'}</strong></p>
             <p class="text-muted pt-1 leading-relaxed">${p.notes || 'Sem notas de cultivo registradas.'}</p>
           </div>
@@ -781,32 +850,38 @@
 
     document.getElementById('plantsGrid').addEventListener('click', async (e) => {
       const btn = e.target.closest('button[data-action]');
-      if (!btn) return;
-      const id = btn.dataset.id;
-      const action = btn.dataset.action;
-      const p = window.appState.plants.find(x => x.id === id);
-      if (!p) return;
+      if (btn) {
+        e.stopPropagation();
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        const p = window.appState.plants.find(x => x.id === id);
+        if (!p) return;
 
-      if (action === 'water') {
-        const today = todayISO();
-        p.lastWater = today;
-        p.history = [{ date: today, action: 'Rega realizada' }, ...(p.history || [])];
-        saveLocalCache();
-        renderAll();
-        showToast(`Rega registrada para ${p.name}`);
-        await window.cloudSync.savePlant(p);
-      } else if (action === 'fertilize') {
-        const today = todayISO();
-        p.lastFert = today;
-        p.history = [{ date: today, action: 'Adubação realizada' }, ...(p.history || [])];
-        saveLocalCache();
-        renderAll();
-        showToast(`Adubação registrada para ${p.name}`);
-        await window.cloudSync.savePlant(p);
-      } else if (action === 'history') {
-        openHistoryModal(id);
-      } else if (action === 'edit-plant') {
-        openPlantModal(id);
+        if (action === 'water') {
+          const today = todayISO();
+          p.lastWater = today;
+          p.history = [{ date: today, action: 'Rega realizada' }, ...(p.history || [])];
+          saveLocalCache();
+          renderAll();
+          showToast(`Rega registrada para ${p.name}`);
+          await window.cloudSync.savePlant(p);
+        } else if (action === 'fertilize') {
+          const today = todayISO();
+          p.lastFert = today;
+          p.history = [{ date: today, action: 'Adubação realizada' }, ...(p.history || [])];
+          saveLocalCache();
+          renderAll();
+          showToast(`Adubação registrada para ${p.name}`);
+          await window.cloudSync.savePlant(p);
+        } else if (action === 'edit-plant') {
+          openPlantModal(id);
+        }
+        return;
+      }
+
+      const card = e.target.closest('article[data-card-id]');
+      if (card) {
+        openHistoryModal(card.dataset.cardId);
       }
     });
 
@@ -844,9 +919,11 @@
         waterDays: Number(document.getElementById('plantWaterDays').value) || 5,
         fertDays: Number(document.getElementById('plantFertDays').value) || 30,
         lastWater: document.getElementById('plantLastWater').value || todayISO(),
+        lastFert: document.getElementById('plantLastFert').value || existing?.lastFert || todayISO(),
         potId: newPotId,
         notes: document.getElementById('plantNotes').value.trim(),
         photo: photoData,
+        lastDiagnosis: existing?.lastDiagnosis || '',
         history: existing?.history || [{ date: todayISO(), action: 'Catalogada no herbário' }]
       };
 
@@ -985,11 +1062,12 @@
         prompt += `- Nome: ${plant.name}\n`;
         prompt += `- Espécie: ${plant.species || 'Não informada'}\n`;
         prompt += `- Frequência de rega configurada: a cada ${plant.waterDays} dias (última rega em ${formatDateBR(plant.lastWater)})\n`;
+        prompt += `- Frequência de adubação configurada: a cada ${plant.fertDays || 30} dias (última adubação em ${formatDateBR(plant.lastFert)})\n`;
         if (pot) prompt += `- Vaso atual: ${pot.name} (${pot.material}, ${pot.dimensions || 'dimensões não informadas'}, ${pot.drainage})\n`;
         if (plant.notes) prompt += `- Notas de cultivo: ${plant.notes}\n`;
         if (recentLogs) prompt += `- Histórico recente do diário: ${recentLogs}\n`;
         if (notes) prompt += `- Observação/Dúvida atual do cultivador: ${notes}\n`;
-        prompt += `\nEstruture o parecer em: 1) Estado geral / Diagnóstico; 2) Avaliação do manejo (rega, vaso e histórico); 3) Recomendações práticas.`;
+        prompt += `\nEstruture o parecer em: 1) Estado geral / Diagnóstico; 2) Avaliação do manejo (rega, adubação, vaso e histórico); 3) Recomendações práticas.`;
         parts.push({ text: prompt });
 
         let imageDataUrl = '';
