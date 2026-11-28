@@ -48,7 +48,6 @@
       color: #1C241E;
       font-family: 'Inter', sans-serif;
     }
-    /* Custom scrollbar sutil */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -63,7 +62,7 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-forest selection:text-white pb-24">
 
-  <!-- Toast de Notificação (Substitui alert/confirm) -->
+  <!-- Toast de Notificação -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-ink text-white px-5 py-3.5 shadow-xl border border-white/10 text-xs tracking-wide transition-all duration-300">
     <span id="toastMsg"></span>
   </div>
@@ -71,7 +70,6 @@
   <!-- Cabeçalho Editorial -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-line">
     <div class="max-w-5xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Ícone + Título clicáveis voltando para Plantas -->
       <button type="button" id="brandHomeBtn" title="Voltar para a coleção de plantas" class="group flex items-center gap-3.5 text-left focus:outline-none">
         <div class="w-10 h-10 bg-forest text-paper flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -91,10 +89,10 @@
       </button>
 
       <!-- Indicador de Sincronização -->
-      <div class="flex items-center gap-2 px-3 py-1.5 bg-stone border border-line text-[11px] font-medium text-muted">
+      <button type="button" id="syncBadgeBtn" title="Configurar conexão Firebase" class="flex items-center gap-2 px-3 py-1.5 bg-stone hover:border-ink border border-line text-[11px] font-medium text-muted transition-colors">
         <span id="syncDot" class="w-2 h-2 bg-amber-500 inline-block"></span>
-        <span id="syncText" class="uppercase tracking-wider text-[10px]">Conectando</span>
-      </div>
+        <span id="syncText" class="uppercase tracking-wider text-[10px]">Modo Local</span>
+      </button>
     </div>
 
     <!-- Navegação Editorial Limpa -->
@@ -119,7 +117,7 @@
   <!-- Conteúdo Principal -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 pt-8 sm:pt-10">
 
-    <!-- ABA 1: PLANTAS (TELA INICIAL) -->
+    <!-- ABA 1: PLANTAS -->
     <section id="tab-plants" class="space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-line">
         <div>
@@ -132,7 +130,6 @@
         </button>
       </div>
 
-      <!-- Grade Editorial de Plantas -->
       <div id="plantsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
     </section>
 
@@ -200,27 +197,48 @@
       <div class="pb-5 border-b border-line">
         <p class="text-[11px] uppercase tracking-[0.18em] text-muted mb-1">Configurações &amp; Arquivo</p>
         <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">Sincronização &amp; Backup</h1>
-        <p class="text-xs text-muted mt-1.5">Conectado ao projeto Firestore myplants-823d9</p>
+        <p class="text-xs text-muted mt-1.5">Credenciais armazenadas localmente no navegador (sem exposição no GitHub)</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <!-- Conexão Firebase Segura -->
+        <div class="bg-white border border-line p-6 sm:p-7 space-y-4">
+          <h2 class="font-serif text-2xl font-semibold text-ink">Conexão Firebase (myplants-823d9)</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Para evitar alertas de segurança no repositório público, cole apenas a <strong>apiKey</strong> do seu projeto Firebase abaixo. Ela ficará salva somente neste aparelho.
+          </p>
+          <div class="space-y-3 pt-2">
+            <input type="password" id="firebaseKeyInput" placeholder="Cole sua Firebase apiKey (AIza...)" class="w-full bg-paper border border-line px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-forest" />
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="saveFirebaseBtn" class="bg-forest hover:bg-forestDark text-white text-xs uppercase tracking-[0.14em] font-medium px-5 py-2.5 transition-colors">
+                Conectar Nuvem
+              </button>
+              <button type="button" id="clearFirebaseBtn" class="border border-line text-muted hover:text-ink text-xs uppercase tracking-[0.14em] font-medium px-4 py-2.5 transition-colors">
+                Desconectar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chave Gemini -->
         <div class="bg-white border border-line p-6 sm:p-7 space-y-4">
           <h2 class="font-serif text-2xl font-semibold text-ink">Chave da API Gemini</h2>
           <p class="text-xs text-muted leading-relaxed">
             Armazenada exclusivamente no armazenamento local do seu dispositivo para habilitar a aba de Diagnóstico IA.
           </p>
           <div class="space-y-3 pt-2">
-            <input type="password" id="geminiKeyInput" placeholder="Cole sua API Key (AIza...)" class="w-full bg-paper border border-line px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-forest" />
+            <input type="password" id="geminiKeyInput" placeholder="Cole sua Gemini API Key (AIza...)" class="w-full bg-paper border border-line px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-forest" />
             <button type="button" id="saveGeminiBtn" class="bg-forest hover:bg-forestDark text-white text-xs uppercase tracking-[0.14em] font-medium px-5 py-2.5 transition-colors">
-              Salvar Chave
+              Salvar Chave Gemini
             </button>
           </div>
         </div>
 
-        <div class="bg-white border border-line p-6 sm:p-7 space-y-4">
+        <!-- Backup JSON -->
+        <div class="bg-white border border-line p-6 sm:p-7 space-y-4 md:col-span-2">
           <h2 class="font-serif text-2xl font-semibold text-ink">Cópia de Segurança (JSON)</h2>
           <p class="text-xs text-muted leading-relaxed">
-            Exporte todo o seu acervo de plantas, fotografias e vasos em um arquivo portátil ou restaure dados anteriores.
+            Exporte todo o seu acervo de plantas, fotografias e vasos em um arquivo portátil ou restaure dados anteriores a qualquer momento.
           </p>
           <div class="flex flex-wrap gap-3 pt-2">
             <button type="button" id="exportBackupBtn" class="border border-ink text-ink hover:bg-ink hover:text-white text-xs uppercase tracking-[0.14em] font-medium px-4 py-2.5 transition-colors">
@@ -392,6 +410,7 @@
     };
 
     window.cloudSync = {
+      connect: async () => {},
       savePlant: async () => {},
       deletePlant: async () => {},
       savePot: async () => {},
@@ -506,6 +525,7 @@
 
       if (tabName === 'settings') {
         document.getElementById('geminiKeyInput').value = localStorage.getItem('meu_jardim_gemini_key') || '';
+        document.getElementById('firebaseKeyInput').value = localStorage.getItem('meu_jardim_firebase_key') || '';
       }
     }
 
@@ -556,7 +576,6 @@
         return `
           <article class="bg-white border border-line flex flex-col justify-between transition-shadow duration-200 hover:shadow-md">
             <div>
-              <!-- Fotografia Editorial -->
               <div class="relative aspect-[4/3] w-full bg-stone border-b border-line overflow-hidden flex items-center justify-center">
                 <span class="absolute top-3 left-3 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] font-medium ${st.badgeClass}">
                   ${st.label}
@@ -567,7 +586,6 @@
                 }
               </div>
 
-              <!-- Ficha Botânica -->
               <div class="p-5">
                 <h3 class="font-serif text-2xl font-semibold text-ink leading-snug">${p.name}</h3>
                 <p class="font-serif italic text-sm text-muted mt-0.5">${p.species || 'Espécie não especificada'}</p>
@@ -589,7 +607,6 @@
               </div>
             </div>
 
-            <!-- Barra de Ações Discreta -->
             <div class="grid grid-cols-4 border-t border-line divide-x divide-line bg-paper/50">
               <button type="button" data-action="water" data-id="${p.id}" class="py-2.5 text-[10px] uppercase tracking-wider font-semibold text-forest hover:bg-forest hover:text-white transition-colors">
                 Regar
@@ -762,8 +779,9 @@
       openModal('historyModal');
     }
 
-    // Listeners de Eventos
+    // Listeners
     document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('plants'));
+    document.getElementById('syncBadgeBtn').addEventListener('click', () => switchTab('settings'));
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
@@ -921,6 +939,24 @@
       await window.cloudSync.deletePot(id);
     });
 
+    document.getElementById('saveFirebaseBtn').addEventListener('click', async () => {
+      const val = document.getElementById('firebaseKeyInput').value.trim();
+      if (!val) {
+        showToast('Cole a apiKey do Firebase primeiro');
+        return;
+      }
+      localStorage.setItem('meu_jardim_firebase_key', val);
+      showToast('Conectando ao Firestore...');
+      await window.cloudSync.connect(val);
+    });
+
+    document.getElementById('clearFirebaseBtn').addEventListener('click', () => {
+      localStorage.removeItem('meu_jardim_firebase_key');
+      document.getElementById('firebaseKeyInput').value = '';
+      window.setSyncUI('warn', 'Modo Local');
+      showToast('Chave removida deste aparelho');
+    });
+
     document.getElementById('saveGeminiBtn').addEventListener('click', () => {
       const val = document.getElementById('geminiKeyInput').value.trim();
       localStorage.setItem('meu_jardim_gemini_key', val);
@@ -1032,59 +1068,79 @@
     window.renderAll();
   </script>
 
-  <!-- CONEXÃO FIREBASE CLOUD FIRESTORE -->
+  <!-- CONEXÃO FIREBASE CLOUD FIRESTORE (SEM CHAVE EXPOSTA NO CÓDIGO) -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
       getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAQ7s1rKMtcG9kH0LdDnJefHtT0qhrzlxs",
-      authDomain: "myplants-823d9.firebaseapp.com",
-      projectId: "myplants-823d9",
-      storageBucket: "myplants-823d9.firebasestorage.app",
-      messagingSenderId: "545996384854",
-      appId: "1:545996384854:web:778dc70343ee05a80469f7",
-      measurementId: "G-MKZLM8P0B9"
+    let unsubPlants = null;
+    let unsubPots = null;
+
+    window.cloudSync.connect = async (apiKey) => {
+      if (!apiKey) {
+        window.setSyncUI('warn', 'Modo Local');
+        return;
+      }
+
+      try {
+        if (unsubPlants) unsubPlants();
+        if (unsubPots) unsubPots();
+        for (const existingApp of getApps()) {
+          await deleteApp(existingApp);
+        }
+
+        const firebaseConfig = {
+          apiKey,
+          authDomain: "myplants-823d9.firebaseapp.com",
+          projectId: "myplants-823d9",
+          storageBucket: "myplants-823d9.firebasestorage.app",
+          messagingSenderId: "545996384854",
+          appId: "1:545996384854:web:778dc70343ee05a80469f7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.cloudSync.savePlant = async (plantObj) => {
+          await setDoc(doc(db, "plants", plantObj.id), plantObj);
+        };
+
+        window.cloudSync.deletePlant = async (id) => {
+          await deleteDoc(doc(db, "plants", id));
+        };
+
+        window.cloudSync.savePot = async (potObj) => {
+          await setDoc(doc(db, "pots", potObj.id), potObj);
+        };
+
+        window.cloudSync.deletePot = async (id) => {
+          await deleteDoc(doc(db, "pots", id));
+        };
+
+        unsubPlants = onSnapshot(collection(db, "plants"), (snap) => {
+          window.appState.plants = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          localStorage.setItem('meu_jardim_cache_v1', JSON.stringify(window.appState));
+          window.setSyncUI('online', 'Nuvem Ativa');
+          window.renderAll();
+        }, () => {
+          window.setSyncUI('error', 'Erro na Chave');
+        });
+
+        unsubPots = onSnapshot(collection(db, "pots"), (snap) => {
+          window.appState.pots = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          localStorage.setItem('meu_jardim_cache_v1', JSON.stringify(window.appState));
+          window.renderAll();
+        });
+      } catch (err) {
+        window.setSyncUI('error', 'Modo Local');
+      }
     };
 
-    try {
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-
-      window.cloudSync.savePlant = async (plantObj) => {
-        await setDoc(doc(db, "plants", plantObj.id), plantObj);
-      };
-
-      window.cloudSync.deletePlant = async (id) => {
-        await deleteDoc(doc(db, "plants", id));
-      };
-
-      window.cloudSync.savePot = async (potObj) => {
-        await setDoc(doc(db, "pots", potObj.id), potObj);
-      };
-
-      window.cloudSync.deletePot = async (id) => {
-        await deleteDoc(doc(db, "pots", id));
-      };
-
-      onSnapshot(collection(db, "plants"), (snap) => {
-        window.appState.plants = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        localStorage.setItem('meu_jardim_cache_v1', JSON.stringify(window.appState));
-        window.setSyncUI('online', 'Nuvem Ativa');
-        window.renderAll();
-      }, () => {
-        window.setSyncUI('error', 'Modo Local');
-      });
-
-      onSnapshot(collection(db, "pots"), (snap) => {
-        window.appState.pots = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        localStorage.setItem('meu_jardim_cache_v1', JSON.stringify(window.appState));
-        window.renderAll();
-      });
-    } catch (err) {
-      window.setSyncUI('error', 'Modo Local');
+    const savedKey = localStorage.getItem('meu_jardim_firebase_key');
+    if (savedKey) {
+      window.cloudSync.connect(savedKey);
     }
   </script>
 </body>
