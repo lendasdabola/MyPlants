@@ -4,255 +4,1088 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Meu Jardim" />
   <title>Meu Jardim — Acervo Botânico</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fontes Editoriais: Cormorant Garamond & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #F6F5F0;
-      --surface: #FFFFFF;
-      --surface-alt: #EFECE6;
-      --ink: #18221B;
-      --ink-muted: #5C665E;
-      --accent: #1F4732;
-      --accent-hover: #153323;
-      --terracotta: #A65233;
-      --border: #18221B;
-      --border-light: #D4CFC5;
-      --danger: #9E2A2B;
-      --ok: #2D6A4F;
-      --warn: #B07D2B;
-    }
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            stone: '#F2EFE9',
+            ink: '#1C241E',
+            muted: '#6B726C',
+            forest: '#1E3F2B',
+            forestDark: '#142B1D',
+            clay: '#A85638',
+            line: '#E2DDD3',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
     * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      border-radius: 0 !important;
       -webkit-tap-highlight-color: transparent;
     }
-
     body {
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 14px;
-      line-height: 1.5;
-      padding-bottom: 84px;
-    }
-
-    /* Header Editorial */
-    header {
-      background: var(--surface);
-      border-bottom: 2px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: left;
-      color: var(--ink);
-      padding: 0;
-    }
-
-    .brand-btn:hover .brand-title {
-      color: var(--accent);
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border: 1.5px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--accent);
-      color: #FFF;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      text-transform: uppercase;
-    }
-
-    .brand-sub {
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      display: block;
-      margin-top: 2px;
-    }
-
-    .sync-status {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 5px 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .sync-dot {
-      width: 7px;
-      height: 7px;
-      background: var(--warn);
-      display: inline-block;
-    }
-    .sync-dot.online { background: var(--ok); }
-    .sync-dot.error { background: var(--danger); }
-
-    /* Navigation Tabs */
-    nav {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .nav-tab {
-      background: none;
-      border: none;
-      border-right: 1px solid var(--border-light);
-      padding: 13px 8px;
+      background-color: #FAF8F5;
+      color: #1C241E;
       font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+    }
+    /* Custom scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4CFC5;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-forest selection:text-white pb-24">
+
+  <!-- Toast de Notificação (Substitui alert/confirm) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-ink text-white px-5 py-3.5 shadow-xl border border-white/10 text-xs tracking-wide transition-all duration-300">
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- Cabeçalho Editorial -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-line">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Ícone + Título clicáveis voltando para Plantas -->
+      <button type="button" id="brandHomeBtn" title="Voltar para a coleção de plantas" class="group flex items-center gap-3.5 text-left focus:outline-none">
+        <div class="w-10 h-10 bg-forest text-paper flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 22V10" />
+            <path d="M12 10C12 5 7 3 3 3c0 5 3 8 9 7" />
+            <path d="M12 13C12 8 17 6 21 6c0 5-3 8-9 7" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-2xl sm:text-[28px] font-semibold tracking-tight text-ink block leading-none group-hover:text-forest transition-colors">
+            Meu Jardim
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-muted block mt-1">
+            Herbário &amp; Acervo de Vasos
+          </span>
+        </div>
+      </button>
+
+      <!-- Indicador de Sincronização -->
+      <div class="flex items-center gap-2 px-3 py-1.5 bg-stone border border-line text-[11px] font-medium text-muted">
+        <span id="syncDot" class="w-2 h-2 bg-amber-500 inline-block"></span>
+        <span id="syncText" class="uppercase tracking-wider text-[10px]">Conectando</span>
+      </div>
+    </div>
+
+    <!-- Navegação Editorial Limpa -->
+    <nav class="border-t border-line bg-paper">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 flex items-center gap-6 sm:gap-10 overflow-x-auto">
+        <button type="button" data-tab="plants" class="nav-tab active py-3.5 text-xs uppercase tracking-[0.14em] font-medium border-b-2 border-forest text-ink whitespace-nowrap transition-colors">
+          Plantas
+        </button>
+        <button type="button" data-tab="pots" class="nav-tab py-3.5 text-xs uppercase tracking-[0.14em] font-medium border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap transition-colors">
+          Vasos
+        </button>
+        <button type="button" data-tab="diagnosis" class="nav-tab py-3.5 text-xs uppercase tracking-[0.14em] font-medium border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap transition-colors">
+          Diagnóstico IA
+        </button>
+        <button type="button" data-tab="settings" class="nav-tab py-3.5 text-xs uppercase tracking-[0.14em] font-medium border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap transition-colors">
+          Dados &amp; API
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 pt-8 sm:pt-10">
+
+    <!-- ABA 1: PLANTAS (TELA INICIAL) -->
+    <section id="tab-plants" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-line">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-muted mb-1">Catálogo Vivo</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">Coleção de Plantas</h1>
+          <p id="plantsCounter" class="text-xs text-muted mt-1.5">0 espécies catalogadas</p>
+        </div>
+        <button type="button" id="newPlantBtn" class="bg-forest hover:bg-forestDark text-white text-xs uppercase tracking-[0.14em] font-medium px-5 py-3 transition-colors self-start sm:self-auto">
+          + Catalogar Planta
+        </button>
+      </div>
+
+      <!-- Grade Editorial de Plantas -->
+      <div id="plantsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- ABA 2: VASOS -->
+    <section id="tab-pots" class="hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-line">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-muted mb-1">Recipientes &amp; Cerâmicas</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">Inventário de Vasos</h1>
+          <p id="potsCounter" class="text-xs text-muted mt-1.5">0 vasos registrados</p>
+        </div>
+        <button type="button" id="newPotBtn" class="bg-clay hover:opacity-90 text-white text-xs uppercase tracking-[0.14em] font-medium px-5 py-3 transition-opacity self-start sm:self-auto">
+          + Novo Vaso
+        </button>
+      </div>
+
+      <div id="potsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- ABA 3: DIAGNÓSTICO IA -->
+    <section id="tab-diagnosis" class="hidden space-y-8">
+      <div class="pb-5 border-b border-line">
+        <p class="text-[11px] uppercase tracking-[0.18em] text-muted mb-1">Consultoria Botânica</p>
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">Diagnóstico por Imagem</h1>
+        <p class="text-xs text-muted mt-1.5">Envie uma fotografia ou descreva sintomas para análise técnica com Gemini</p>
+      </div>
+
+      <div class="bg-white border border-line p-6 sm:p-8 max-w-2xl space-y-6">
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-muted font-medium mb-2">
+            Planta do Acervo (Opcional)
+          </label>
+          <select id="diagPlantSelect" class="w-full bg-paper border border-line px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-forest">
+            <option value="">— Análise avulsa / espécime não catalogado —</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-muted font-medium mb-2">
+            Fotografia da Folha, Caule ou Substrato
+          </label>
+          <input type="file" id="diagPhotoInput" accept="image/*" class="w-full bg-paper border border-line px-3.5 py-2 text-xs text-muted file:mr-4 file:py-1.5 file:px-3 file:border-0 file:text-xs file:uppercase file:tracking-wider file:bg-forest file:text-white cursor-pointer" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.14em] text-muted font-medium mb-2">
+            Sintomas Observados &amp; Condições de Cultivo
+          </label>
+          <textarea id="diagNotes" rows="4" placeholder="Ex.: Bordas das folhas inferiores secando, substrato ainda úmido após 5 dias, luz indireta..." class="w-full bg-paper border border-line px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-forest"></textarea>
+        </div>
+
+        <button type="button" id="runDiagBtn" class="bg-forest hover:bg-forestDark text-white text-xs uppercase tracking-[0.14em] font-medium px-6 py-3.5 transition-colors">
+          Iniciar Análise Botânica
+        </button>
+
+        <div id="diagResult" class="hidden pt-6 border-t border-line">
+          <p class="text-[10px] uppercase tracking-[0.18em] text-forest font-semibold mb-3">Parecer Técnico</p>
+          <div id="diagResultText" class="bg-paper border border-line p-5 text-sm leading-relaxed text-ink whitespace-pre-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: DADOS & API -->
+    <section id="tab-settings" class="hidden space-y-8">
+      <div class="pb-5 border-b border-line">
+        <p class="text-[11px] uppercase tracking-[0.18em] text-muted mb-1">Configurações &amp; Arquivo</p>
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">Sincronização &amp; Backup</h1>
+        <p class="text-xs text-muted mt-1.5">Conectado ao projeto Firestore myplants-823d9</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <div class="bg-white border border-line p-6 sm:p-7 space-y-4">
+          <h2 class="font-serif text-2xl font-semibold text-ink">Chave da API Gemini</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Armazenada exclusivamente no armazenamento local do seu dispositivo para habilitar a aba de Diagnóstico IA.
+          </p>
+          <div class="space-y-3 pt-2">
+            <input type="password" id="geminiKeyInput" placeholder="Cole sua API Key (AIza...)" class="w-full bg-paper border border-line px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-forest" />
+            <button type="button" id="saveGeminiBtn" class="bg-forest hover:bg-forestDark text-white text-xs uppercase tracking-[0.14em] font-medium px-5 py-2.5 transition-colors">
+              Salvar Chave
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-line p-6 sm:p-7 space-y-4">
+          <h2 class="font-serif text-2xl font-semibold text-ink">Cópia de Segurança (JSON)</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Exporte todo o seu acervo de plantas, fotografias e vasos em um arquivo portátil ou restaure dados anteriores.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" id="exportBackupBtn" class="border border-ink text-ink hover:bg-ink hover:text-white text-xs uppercase tracking-[0.14em] font-medium px-4 py-2.5 transition-colors">
+              Exportar JSON
+            </button>
+            <label class="border border-line bg-paper hover:border-ink text-ink text-xs uppercase tracking-[0.14em] font-medium px-4 py-2.5 transition-colors cursor-pointer">
+              Importar JSON
+              <input type="file" id="importBackupInput" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: CADASTRO / EDIÇÃO DE PLANTA -->
+  <div id="plantModal" class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-line w-full max-w-lg p-6 sm:p-8 shadow-2xl my-auto">
+      <div class="flex items-center justify-between pb-4 mb-6 border-b border-line">
+        <h2 id="plantModalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Catalogar Planta</h2>
+        <button type="button" data-close="plantModal" class="text-xs uppercase tracking-widest text-muted hover:text-ink px-2 py-1">Fechar</button>
+      </div>
+
+      <form id="plantForm" class="space-y-4">
+        <input type="hidden" id="plantId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Nome Popular *</label>
+            <input type="text" id="plantName" required placeholder="Ex.: Costela-de-Adão" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Espécie Científica</label>
+            <input type="text" id="plantSpecies" placeholder="Ex.: Monstera deliciosa" class="w-full bg-paper border border-line px-3 py-2.5 text-sm italic focus:outline-none focus:border-forest" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Intervalo de Rega (dias) *</label>
+            <input type="number" id="plantWaterDays" min="1" max="90" value="5" required class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Intervalo de Adubação (dias)</label>
+            <input type="number" id="plantFertDays" min="1" max="365" value="30" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Última Rega</label>
+            <input type="date" id="plantLastWater" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Vaso Vinculado</label>
+            <select id="plantPotSelect" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest">
+              <option value="">— Sem vaso vinculado —</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Fotografia da Planta</label>
+          <input type="file" id="plantPhotoFile" accept="image/*" class="w-full bg-paper border border-line px-3 py-2 text-xs text-muted file:mr-3 file:py-1 file:px-2.5 file:border-0 file:text-[10px] file:uppercase file:tracking-wider file:bg-ink file:text-white cursor-pointer" />
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Notas de Cultivo &amp; Luminosidade</label>
+          <textarea id="plantNotes" rows="3" placeholder="Ex.: Luz indireta filtrada, substrato drenante com casca de pinus..." class="w-full bg-paper border border-line px-3 py-2 text-sm focus:outline-none focus:border-forest"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-line">
+          <button type="button" id="deletePlantBtn" class="hidden text-xs uppercase tracking-wider text-red-700 hover:underline font-medium">
+            Remover Planta
+          </button>
+          <button type="submit" class="ml-auto bg-forest hover:bg-forestDark text-white text-xs uppercase tracking-[0.14em] font-medium px-6 py-3 transition-colors">
+            Salvar Registro
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: HISTÓRICO DA PLANTA -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-line w-full max-w-md p-6 sm:p-8 shadow-2xl my-auto">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-line">
+        <h2 id="historyModalTitle" class="font-serif text-2xl font-semibold text-ink">Histórico</h2>
+        <button type="button" data-close="historyModal" class="text-xs uppercase tracking-widest text-muted hover:text-ink px-2 py-1">Fechar</button>
+      </div>
+      <div id="historyContent" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CADASTRO / EDIÇÃO DE VASO -->
+  <div id="potModal" class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-line w-full max-w-lg p-6 sm:p-8 shadow-2xl my-auto">
+      <div class="flex items-center justify-between pb-4 mb-6 border-b border-line">
+        <h2 id="potModalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Registrar Vaso</h2>
+        <button type="button" data-close="potModal" class="text-xs uppercase tracking-widest text-muted hover:text-ink px-2 py-1">Fechar</button>
+      </div>
+
+      <form id="potForm" class="space-y-4">
+        <input type="hidden" id="potId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Identificação / Modelo *</label>
+            <input type="text" id="potName" required placeholder="Ex.: Cuia Terracota Nº 01" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Material *</label>
+            <select id="potMaterial" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest">
+              <option value="Terracota / Barro">Terracota / Barro</option>
+              <option value="Cerâmica Esmaltada">Cerâmica Esmaltada</option>
+              <option value="Cimento / Concreto">Cimento / Concreto</option>
+              <option value="Polietileno / Plástico">Polietileno / Plástico</option>
+              <option value="Cachepô / Fibra">Cachepô / Fibra</option>
+              <option value="Vidro (Propagação)">Vidro (Propagação)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Dimensões (Alt x Diâm)</label>
+            <input type="text" id="potDimensions" placeholder="Ex.: 10 cm x 29 cm" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Drenagem</label>
+            <select id="potDrainage" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest">
+              <option value="Com furo + prato">Com furo + prato</option>
+              <option value="Com furo (sem prato)">Com furo (sem prato)</option>
+              <option value="Sem furo (cachepô)">Sem furo (cachepô)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Planta Ocupando este Vaso</label>
+          <select id="potPlantSelect" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest">
+            <option value="">— Vaso livre / disponível —</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Observações (Cor, acabamento, local)</label>
+          <input type="text" id="potNotes" placeholder="Ex.: Acabamento natural fosco, estante da sala" class="w-full bg-paper border border-line px-3 py-2.5 text-sm focus:outline-none focus:border-forest" />
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-line">
+          <button type="button" id="deletePotBtn" class="hidden text-xs uppercase tracking-wider text-red-700 hover:underline font-medium">
+            Excluir Vaso
+          </button>
+          <button type="submit" class="ml-auto bg-clay hover:opacity-90 text-white text-xs uppercase tracking-[0.14em] font-medium px-6 py-3 transition-opacity">
+            Salvar Vaso
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPT DA INTERFACE EDITORIAL -->
+  <script>
+    window.appState = {
+      plants: [],
+      pots: []
+    };
+
+    window.cloudSync = {
+      savePlant: async () => {},
+      deletePlant: async () => {},
+      savePot: async () => {},
+      deletePot: async () => {}
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toastMsg');
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
-    .nav-tab:last-child { border-right: none; }
-    .nav-tab:hover { background: var(--surface-alt); color: var(--ink); }
-    .nav-tab.active {
-      background: var(--ink);
-      color: #FFFFFF;
+    function saveLocalCache() {
+      try {
+        localStorage.setItem('meu_jardim_cache_v1', JSON.stringify(window.appState));
+      } catch (e) {}
     }
 
-    /* Main Container */
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 24px 16px;
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem('meu_jardim_cache_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.plants)) window.appState.plants = parsed.plants;
+          if (Array.isArray(parsed.pots)) window.appState.pots = parsed.pots;
+        }
+      } catch (e) {}
     }
 
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 20px;
-      gap: 12px;
-      flex-wrap: wrap;
+    window.setSyncUI = function(status, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncText');
+      if (dot) {
+        dot.className = 'w-2 h-2 inline-block ' + (
+          status === 'online' ? 'bg-emerald-600' :
+          status === 'error' ? 'bg-red-600' : 'bg-amber-500'
+        );
+      }
+      if (label) label.textContent = text;
+    };
+
+    function todayISO() {
+      return new Date().toISOString().split('T')[0];
     }
 
-    .section-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.1;
+    function formatDateBR(iso) {
+      if (!iso) return '—';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
-    .section-meta {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-top: 4px;
+    function getWaterStatus(lastWater, intervalDays) {
+      if (!lastWater) return { label: 'Rega pendente', badgeClass: 'bg-red-700 text-white', nextText: 'Hoje' };
+      const last = new Date(lastWater + 'T12:00:00');
+      const next = new Date(last);
+      next.setDate(next.getDate() + Number(intervalDays || 5));
+      const now = new Date();
+      now.setHours(12, 0, 0, 0);
+      const diff = Math.round((next - now) / (1000 * 60 * 60 * 24));
+      const nextISO = next.toISOString().split('T')[0];
+
+      if (diff < 0) return { label: `Atrasada · ${Math.abs(diff)}d`, badgeClass: 'bg-red-700 text-white', nextText: formatDateBR(nextISO) };
+      if (diff === 0) return { label: 'Regar Hoje', badgeClass: 'bg-amber-600 text-white', nextText: 'Hoje' };
+      if (diff === 1) return { label: 'Regar Amanhã', badgeClass: 'bg-amber-600 text-white', nextText: 'Amanhã' };
+      return { label: `Em ${diff} dias`, badgeClass: 'bg-paper/95 text-ink border border-line', nextText: formatDateBR(nextISO) };
     }
 
-    /* Buttons */
-    .btn {
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 10px 16px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.12s;
+    function compressImage(file, maxWidth = 760, quality = 0.74) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
-    .btn:hover { background: var(--surface-alt); }
-    .btn-primary {
-      background: var(--accent);
-      color: #FFF;
-      border-color: var(--accent);
-    }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-terracotta {
-      background: var(--terracotta);
-      color: #FFF;
-      border-color: var(--terracotta);
-    }
-    .btn-danger {
-      color: var(--danger);
-      border-color: var(--danger);
-    }
-    .btn-danger:hover {
-      background: var(--danger);
-      color: #FFF;
-    }
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 10px;
+    function switchTab(tabName) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('border-forest', active);
+        btn.classList.toggle('text-ink', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-muted', !active);
+      });
+
+      if (tabName === 'settings') {
+        document.getElementById('geminiKeyInput').value = localStorage.getItem('meu_jardim_gemini_key') || '';
+      }
     }
 
-    /* Grid & Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
     }
 
-    .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      display: flex;
-      flex-direction: column;
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
     }
 
-    .card-img-wrap {
-      width: 100%;
-      height: 210px;
-      background: var(--surface-alt);
-      border-bottom: 1.5px solid var(--border);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center
+    window.renderAll = function() {
+      renderPlants();
+      renderPots();
+      populateDiagnosisSelect();
+    };
+
+    function renderPlants() {
+      const grid = document.getElementById('plantsGrid');
+      const counter = document.getElementById('plantsCounter');
+      const plants = window.appState.plants;
+      const pots = window.appState.pots;
+
+      counter.textContent = `${plants.length} ${plants.length === 1 ? 'espécie catalogada' : 'espécies catalogadas'}`;
+
+      if (!plants.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-dashed border-line py-16 px-6 text-center">
+            <p class="font-serif text-2xl text-ink mb-2">Seu herbário está vazio</p>
+            <p class="text-xs text-muted max-w-md mx-auto">Clique em <strong>+ Catalogar Planta</strong> para adicionar a primeira espécie com fotografia, cronograma de rega e vaso.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = plants.map(p => {
+        const st = getWaterStatus(p.lastWater, p.waterDays);
+        const pot = pots.find(v => v.id === p.potId);
+        const potLabel = pot ? `${pot.name}` : 'Sem vaso';
+
+        return `
+          <article class="bg-white border border-line flex flex-col justify-between transition-shadow duration-200 hover:shadow-md">
+            <div>
+              <!-- Fotografia Editorial -->
+              <div class="relative aspect-[4/3] w-full bg-stone border-b border-line overflow-hidden flex items-center justify-center">
+                <span class="absolute top-3 left-3 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] font-medium ${st.badgeClass}">
+                  ${st.label}
+                </span>
+                ${p.photo
+                  ? `<img src="${p.photo}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />`
+                  : `<span class="font-serif italic text-lg text-muted/70">Sem registro fotográfico</span>`
+                }
+              </div>
+
+              <!-- Ficha Botânica -->
+              <div class="p-5">
+                <h3 class="font-serif text-2xl font-semibold text-ink leading-snug">${p.name}</h3>
+                <p class="font-serif italic text-sm text-muted mt-0.5">${p.species || 'Espécie não especificada'}</p>
+
+                <dl class="mt-4 pt-3 border-t border-line space-y-2 text-xs">
+                  <div class="flex justify-between">
+                    <dt class="text-[10px] uppercase tracking-[0.12em] text-muted">Próxima Rega</dt>
+                    <dd class="font-medium text-ink">${st.nextText} <span class="text-muted font-normal">(cada ${p.waterDays}d)</span></dd>
+                  </div>
+                  <div class="flex justify-between">
+                    <dt class="text-[10px] uppercase tracking-[0.12em] text-muted">Última Rega</dt>
+                    <dd class="text-ink">${formatDateBR(p.lastWater)}</dd>
+                  </div>
+                  <div class="flex justify-between">
+                    <dt class="text-[10px] uppercase tracking-[0.12em] text-muted">Vaso Atual</dt>
+                    <dd class="text-ink font-medium truncate max-w-[165px]">${potLabel}</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <!-- Barra de Ações Discreta -->
+            <div class="grid grid-cols-4 border-t border-line divide-x divide-line bg-paper/50">
+              <button type="button" data-action="water" data-id="${p.id}" class="py-2.5 text-[10px] uppercase tracking-wider font-semibold text-forest hover:bg-forest hover:text-white transition-colors">
+                Regar
+              </button>
+              <button type="button" data-action="fertilize" data-id="${p.id}" class="py-2.5 text-[10px] uppercase tracking-wider font-medium text-muted hover:text-ink hover:bg-stone transition-colors">
+                Adubar
+              </button>
+              <button type="button" data-action="history" data-id="${p.id}" class="py-2.5 text-[10px] uppercase tracking-wider font-medium text-muted hover:text-ink hover:bg-stone transition-colors">
+                Diário
+              </button>
+              <button type="button" data-action="edit-plant" data-id="${p.id}" class="py-2.5 text-[10px] uppercase tracking-wider font-medium text-muted hover:text-ink hover:bg-stone transition-colors">
+                Editar
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPots() {
+      const grid = document.getElementById('potsGrid');
+      const counter = document.getElementById('potsCounter');
+      const plants = window.appState.plants;
+      const pots = window.appState.pots;
+      const freeCount = pots.filter(v => !plants.some(p => p.potId === v.id)).length;
+
+      counter.textContent = `${pots.length} vasos catalogados · ${freeCount} disponíveis`;
+
+      if (!pots.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-dashed border-line py-16 px-6 text-center">
+            <p class="font-serif text-2xl text-ink mb-2">Nenhum vaso registrado</p>
+            <p class="text-xs text-muted max-w-md mx-auto">Clique em <strong>+ Novo Vaso</strong> para catalogar seus vasos por material, dimensões e ocupação.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = pots.map(v => {
+        const occupant = plants.find(p => p.potId === v.id);
+        return `
+          <article class="bg-white border border-line flex flex-col justify-between transition-shadow duration-200 hover:shadow-md">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-serif text-2xl font-semibold text-ink leading-snug">${v.name}</h3>
+                  <p class="text-xs text-muted mt-0.5">${v.material}</p>
+                </div>
+                <span class="px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] font-medium shrink-0 ${occupant ? 'bg-clay/15 text-clay border border-clay/30' : 'bg-forest/10 text-forest border border-forest/20'}">
+                  ${occupant ? 'Ocupado' : 'Livre'}
+                </span>
+              </div>
+
+              <dl class="mt-5 pt-4 border-t border-line space-y-2.5 text-xs">
+                <div class="flex justify-between">
+                  <dt class="text-[10px] uppercase tracking-[0.12em] text-muted">Planta Atual</dt>
+                  <dd class="font-medium text-ink">${occupant ? occupant.name : '— Disponível —'}</dd>
+                </div>
+                <div class="flex justify-between">
+                  <dt class="text-[10px] uppercase tracking-[0.12em] text-muted">Dimensões</dt>
+                  <dd class="text-ink">${v.dimensions || '—'}</dd>
+                </div>
+                <div class="flex justify-between">
+                  <dt class="text-[10px] uppercase tracking-[0.12em] text-muted">Drenagem</dt>
+                  <dd class="text-ink">${v.drainage || '—'}</dd>
+                </div>
+                ${v.notes ? `
+                <div class="pt-2 border-t border-line/60">
+                  <dt class="text-[10px] uppercase tracking-[0.12em] text-muted mb-1">Observações</dt>
+                  <dd class="text-muted leading-relaxed">${v.notes}</dd>
+                </div>` : ''}
+              </dl>
+            </div>
+
+            <div class="border-t border-line bg-paper/50">
+              <button type="button" data-action="edit-pot" data-id="${v.id}" class="w-full py-2.5 text-[10px] uppercase tracking-[0.14em] font-medium text-ink hover:bg-stone transition-colors">
+                Gerenciar / Vincular Planta
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function populateDiagnosisSelect() {
+      const sel = document.getElementById('diagPlantSelect');
+      const current = sel.value;
+      sel.innerHTML = `<option value="">— Análise avulsa / espécime não catalogado —</option>` +
+        window.appState.plants.map(p => `<option value="${p.id}">${p.name} (${p.species || 'sem espécie'})</option>`).join('');
+      sel.value = current;
+    }
+
+    function openPlantModal(id = null) {
+      const form = document.getElementById('plantForm');
+      form.reset();
+      document.getElementById('plantId').value = id || '';
+      document.getElementById('plantModalTitle').textContent = id ? 'Editar Planta' : 'Catalogar Planta';
+      document.getElementById('deletePlantBtn').classList.toggle('hidden', !id);
+
+      const potSel = document.getElementById('plantPotSelect');
+      potSel.innerHTML = `<option value="">— Sem vaso vinculado —</option>` +
+        window.appState.pots.map(v => {
+          const occ = window.appState.plants.find(p => p.potId === v.id && p.id !== id);
+          return `<option value="${v.id}">${v.name} (${v.material}) ${occ ? `— em uso: ${occ.name}` : '— Livre'}</option>`;
+        }).join('');
+
+      if (id) {
+        const p = window.appState.plants.find(x => x.id === id);
+        if (p) {
+          document.getElementById('plantName').value = p.name || '';
+          document.getElementById('plantSpecies').value = p.species || '';
+          document.getElementById('plantWaterDays').value = p.waterDays || 5;
+          document.getElementById('plantFertDays').value = p.fertDays || 30;
+          document.getElementById('plantLastWater').value = p.lastWater || '';
+          document.getElementById('plantPotSelect').value = p.potId || '';
+          document.getElementById('plantNotes').value = p.notes || '';
+        }
+      } else {
+        document.getElementById('plantLastWater').value = todayISO();
+      }
+
+      openModal('plantModal');
+    }
+
+    function openPotModal(id = null) {
+      const form = document.getElementById('potForm');
+      form.reset();
+      document.getElementById('potId').value = id || '';
+      document.getElementById('potModalTitle').textContent = id ? 'Editar Vaso' : 'Registrar Vaso';
+      document.getElementById('deletePotBtn').classList.toggle('hidden', !id);
+
+      const plantSel = document.getElementById('potPlantSelect');
+      plantSel.innerHTML = `<option value="">— Vaso livre / disponível —</option>` +
+        window.appState.plants.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+
+      if (id) {
+        const v = window.appState.pots.find(x => x.id === id);
+        const occ = window.appState.plants.find(p => p.potId === id);
+        if (v) {
+          document.getElementById('potName').value = v.name || '';
+          document.getElementById('potMaterial').value = v.material || 'Terracota / Barro';
+          document.getElementById('potDimensions').value = v.dimensions || '';
+          document.getElementById('potDrainage').value = v.drainage || 'Com furo + prato';
+          document.getElementById('potNotes').value = v.notes || '';
+          document.getElementById('potPlantSelect').value = occ ? occ.id : '';
+        }
+      }
+
+      openModal('potModal');
+    }
+
+    function openHistoryModal(id) {
+      const p = window.appState.plants.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('historyModalTitle').textContent = p.name;
+      const items = (p.history || []).map(h =>
+        `<li class="flex justify-between py-2.5 border-b border-line text-xs">
+          <span class="text-ink">${h.action}</span>
+          <span class="text-muted font-medium">${formatDateBR(h.date)}</span>
+        </li>`
+      ).join('');
+      document.getElementById('historyContent').innerHTML = `
+        <div class="bg-paper border border-line p-4 text-xs text-muted leading-relaxed">
+          ${p.notes || 'Nenhuma nota de cultivo registrada para esta espécie.'}
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.14em] text-muted font-semibold mb-2">Diário de Cuidados</p>
+          <ul class="border-t border-line">${items || '<li class="py-3 text-xs text-muted">Sem registros ainda.</li>'}</ul>
+        </div>
+      `;
+      openModal('historyModal');
+    }
+
+    // Listeners de Eventos
+    document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('plants'));
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+    document.getElementById('newPlantBtn').addEventListener('click', () => openPlantModal());
+    document.getElementById('newPotBtn').addEventListener('click', () => openPotModal());
+
+    document.getElementById('plantsGrid').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+      const p = window.appState.plants.find(x => x.id === id);
+      if (!p) return;
+
+      if (action === 'water') {
+        const today = todayISO();
+        p.lastWater = today;
+        p.history = [{ date: today, action: 'Rega realizada' }, ...(p.history || [])];
+        saveLocalCache();
+        renderAll();
+        showToast(`Rega registrada para ${p.name}`);
+        await window.cloudSync.savePlant(p);
+      } else if (action === 'fertilize') {
+        const today = todayISO();
+        p.lastFert = today;
+        p.history = [{ date: today, action: 'Adubação realizada' }, ...(p.history || [])];
+        saveLocalCache();
+        renderAll();
+        showToast(`Adubação registrada para ${p.name}`);
+        await window.cloudSync.savePlant(p);
+      } else if (action === 'history') {
+        openHistoryModal(id);
+      } else if (action === 'edit-plant') {
+        openPlantModal(id);
+      }
+    });
+
+    document.getElementById('potsGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action="edit-pot"]');
+      if (btn) openPotModal(btn.dataset.id);
+    });
+
+    document.getElementById('plantForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('plantId').value || ('plant_' + Date.now());
+      const existing = window.appState.plants.find(x => x.id === id);
+      const fileInput = document.getElementById('plantPhotoFile');
+      let photoData = existing ? (existing.photo || '') : '';
+
+      if (fileInput.files && fileInput.files[0]) {
+        photoData = await compressImage(fileInput.files[0]);
+      }
+
+      const newPotId = document.getElementById('plantPotSelect').value;
+
+      if (newPotId) {
+        for (const other of window.appState.plants) {
+          if (other.id !== id && other.potId === newPotId) {
+            other.potId = '';
+            await window.cloudSync.savePlant(other);
+          }
+        }
+      }
+
+      const plantObj = {
+        id,
+        name: document.getElementById('plantName').value.trim(),
+        species: document.getElementById('plantSpecies').value.trim(),
+        waterDays: Number(document.getElementById('plantWaterDays').value) || 5,
+        fertDays: Number(document.getElementById('plantFertDays').value) || 30,
+        lastWater: document.getElementById('plantLastWater').value || todayISO(),
+        potId: newPotId,
+        notes: document.getElementById('plantNotes').value.trim(),
+        photo: photoData,
+        history: existing?.history || [{ date: todayISO(), action: 'Catalogada no herbário' }]
+      };
+
+      const idx = window.appState.plants.findIndex(x => x.id === id);
+      if (idx >= 0) window.appState.plants[idx] = plantObj;
+      else window.appState.plants.push(plantObj);
+
+      saveLocalCache();
+      renderAll();
+      closeModal('plantModal');
+      showToast(`${plantObj.name} salva no acervo`);
+      await window.cloudSync.savePlant(plantObj);
+    });
+
+    document.getElementById('deletePlantBtn').addEventListener('click', async () => {
+      const id = document.getElementById('plantId').value;
+      if (!id) return;
+      const p = window.appState.plants.find(x => x.id === id);
+      window.appState.plants = window.appState.plants.filter(x => x.id !== id);
+      saveLocalCache();
+      renderAll();
+      closeModal('plantModal');
+      showToast(`${p ? p.name : 'Planta'} removida do acervo`);
+      await window.cloudSync.deletePlant(id);
+    });
+
+    document.getElementById('potForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('potId').value || ('pot_' + Date.now());
+      const selectedPlantId = document.getElementById('potPlantSelect').value;
+
+      const potObj = {
+        id,
+        name: document.getElementById('potName').value.trim(),
+        material: document.getElementById('potMaterial').value,
+        dimensions: document.getElementById('potDimensions').value.trim(),
+        drainage: document.getElementById('potDrainage').value,
+        notes: document.getElementById('potNotes').value.trim()
+      };
+
+      const idx = window.appState.pots.findIndex(x => x.id === id);
+      if (idx >= 0) window.appState.pots[idx] = potObj;
+      else window.appState.pots.push(potObj);
+
+      for (const p of window.appState.plants) {
+        if (p.potId === id && p.id !== selectedPlantId) {
+          p.potId = '';
+          await window.cloudSync.savePlant(p);
+        }
+        if (p.id === selectedPlantId && p.potId !== id) {
+          p.potId = id;
+          p.history = [{ date: todayISO(), action: `Transferida para vaso: ${potObj.name}` }, ...(p.history || [])];
+          await window.cloudSync.savePlant(p);
+        }
+      }
+
+      saveLocalCache();
+      renderAll();
+      closeModal('potModal');
+      showToast(`Vaso "${potObj.name}" salvo`);
+      await window.cloudSync.savePot(potObj);
+    });
+
+    document.getElementById('deletePotBtn').addEventListener('click', async () => {
+      const id = document.getElementById('potId').value;
+      if (!id) return;
+      window.appState.pots = window.appState.pots.filter(x => x.id !== id);
+      for (const p of window.appState.plants) {
+        if (p.potId === id) {
+          p.potId = '';
+          await window.cloudSync.savePlant(p);
+        }
+      }
+      saveLocalCache();
+      renderAll();
+      closeModal('potModal');
+      showToast('Vaso removido do inventário');
+      await window.cloudSync.deletePot(id);
+    });
+
+    document.getElementById('saveGeminiBtn').addEventListener('click', () => {
+      const val = document.getElementById('geminiKeyInput').value.trim();
+      localStorage.setItem('meu_jardim_gemini_key', val);
+      showToast('Chave da API Gemini salva localmente');
+    });
+
+    document.getElementById('runDiagBtn').addEventListener('click', async () => {
+      const apiKey = localStorage.getItem('meu_jardim_gemini_key');
+      if (!apiKey) {
+        showToast('Configure sua chave da API Gemini na aba Dados & API');
+        switchTab('settings');
+        return;
+      }
+
+      const plantId = document.getElementById('diagPlantSelect').value;
+      const plant = window.appState.plants.find(p => p.id === plantId);
+      const notes = document.getElementById('diagNotes').value.trim();
+      const fileInput = document.getElementById('diagPhotoInput');
+      const outWrap = document.getElementById('diagResult');
+      const outText = document.getElementById('diagResultText');
+      const btn = document.getElementById('runDiagBtn');
+
+      if (!notes && (!fileInput.files || !fileInput.files[0])) {
+        showToast('Envie uma fotografia ou descreva os sintomas');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Analisando espécime...';
+      outWrap.classList.remove('hidden');
+      outText.textContent = 'Processando diagnóstico botânico...';
+
+      try {
+        const parts = [];
+        let prompt = `Você é um botânico especialista em plantas ornamentais de interior. Analise o caso abaixo de forma clara, técnica e objetiva em português:\n`;
+        if (plant) {
+          prompt += `- Planta catalogada: ${plant.name} (${plant.species || 'espécie não informada'}), rega a cada ${plant.waterDays} dias.\n`;
+        }
+        if (notes) prompt += `- Sintomas relatados: ${notes}\n`;
+        prompt += `\nEstruture o parecer em: 1) Diagnóstico provável; 2) Causas principais; 3) Protocolo de recuperação (rega, luz, substrato e poda).`;
+        parts.push({ text: prompt });
+
+        if (fileInput.files && fileInput.files[0]) {
+          const dataUrl = await compressImage(fileInput.files[0], 800, 0.8);
+          const base64 = dataUrl.split(',')[1];
+          parts.push({ inline_data: { mime_type: 'image/jpeg', data: base64 } });
+        }
+
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts }] })
+        });
+
+        const data = await resp.json();
+        if (data.error) throw new Error(data.error.message);
+        outText.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sem resposta gerada.';
+      } catch (err) {
+        outText.textContent = 'Falha na análise: ' + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Iniciar Análise Botânica';
+      }
+    });
+
+    document.getElementById('exportBackupBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(window.appState, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `meu-jardim-backup-${todayISO()}.json`;
+      a.click();
+      showToast('Arquivo de backup exportado');
+    });
+
+    document.getElementById('importBackupInput').addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.plants)) {
+            for (const p of parsed.plants) {
+              const idx = window.appState.plants.findIndex(x => x.id === p.id);
+              if (idx >= 0) window.appState.plants[idx] = p;
+              else window.appState.plants.push(p);
+              await window.cloudSync.savePlant(p);
+            }
+          }
+          if (Array.isArray(parsed.pots)) {
+            for (const v of parsed.pots) {
+              const idx = window.appState.pots.findIndex(x => x.id === v.id);
+              if (idx >= 0) window.appState.pots[idx] = v;
+              else window.appState.pots.push(v);
+              await window.cloudSync.savePot(v);
+            }
+          }
+          saveLocalCache();
+          window.renderAll();
+          showToast('Backup importado e sincronizado');
+        } catch (err) {
+          showToast('Arquivo JSON inválido');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    loadLocalCache();
+    window.renderAll();
+  </script>
+
+  <!-- CONEXÃO FIREBASE CLOUD FIRESTORE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAQ7s1rKMtcG9kH0LdDnJefHtT0qhrzlxs",
+      authDomain: "myplants-823d9.firebaseapp.com",
+      projectId: "myplants-823d9",
+      storageBucket: "myplants-823d9.firebasestorage.app",
+      messagingSenderId: "545996384854",
+      appId: "1:545996384854:web:778dc70343ee05a80469f7",
+      measurementId: "G-MKZLM8P0B9"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      window.cloudSync.savePlant = async (plantObj) => {
+        await setDoc(doc(db, "plants", plantObj.id), plantObj);
+      };
+
+      window.cloudSync.deletePlant = async (id) => {
+        await deleteDoc(doc(db, "plants", id));
+      };
+
+      window.cloudSync.savePot = async (potObj) => {
+        await setDoc(doc(db, "pots", potObj.id), potObj);
+      };
+
+      window.cloudSync.deletePot = async (id) => {
+        await deleteDoc(doc(db, "pots", id));
+      };
+
+      onSnapshot(collection(db, "plants"), (snap) => {
+        window.appState.plants = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        localStorage.setItem('meu_jardim_cache_v1', JSON.stringify(window.appState));
+        window.setSyncUI('online', 'Nuvem Ativa');
+        window.renderAll();
+      }, () => {
+        window.setSyncUI('error', 'Modo Local');
+      });
+
+      onSnapshot(collection(db, "pots"), (snap) => {
+        window.appState.pots = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        localStorage.setItem('meu_jardim_cache_v1', JSON.stringify(window.appState));
+        window.renderAll();
+      });
+    } catch (err) {
+      window.setSyncUI('error', 'Modo Local');
+    }
+  </script>
+</body>
+</html>
