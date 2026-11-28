@@ -2846,8 +2846,3 @@
   </script>
 </body>
 </html>
-```
-
-### Como garantir que todas as suas fotos fiquem salvas entre versões:
-1. **Resgate Automático Entre Versões:** Atualizei o código para ler todas as versões anteriores (`v1` até `v5`) e salvar em uma chave fixa (`meu_jardim_botanico_master`) + **IndexedDB** (que suporta centenas de megabytes no Safari/iPhone sem estourar o limite de 5 MB do `localStorage`). Assim, nas próximas atualizações aqui, suas fotos não se perdem mais.
-2. **Importação Rápida pela Galeria:** Toque em **Galeria de Fotos** no canto superior direito para vincular suas fotos em sequência e, ao finalizar, toque no ícone de **Download** no topo para baixar o arquivo `meu-jardim-data.json` (ele guarda todas as suas fotos embutidas para restaurar em qualquer celular ou navegador).
