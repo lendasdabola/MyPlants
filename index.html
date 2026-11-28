@@ -274,13 +274,16 @@
           </button>
         </div>
       </form>
-  <!-- MODAL: FICHA DA PLANTA (DIÁRIO & ANÁLISE IA) -->
+    </div>
+  </div>
+
+  <!-- MODAL: DIÁRIO & ANÁLISE BOTÂNICA DA PLANTA -->
   <div id="historyModal" class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white border border-line w-full max-w-xl p-6 sm:p-8 shadow-2xl my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-4 mb-5 border-b border-line">
         <div>
-          <p class="text-[10px] uppercase tracking-[0.18em] text-muted">Ficha Botânica</p>
-          <h2 id="historyModalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Histórico</h2>
+          <p class="text-[10px] uppercase tracking-[0.18em] text-muted">Diário &amp; Consultoria</p>
+          <h2 id="historyModalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Diário da Planta</h2>
         </div>
         <button type="button" data-close="historyModal" class="text-xs uppercase tracking-widest text-muted hover:text-ink px-2 py-1">Fechar</button>
       </div>
@@ -568,7 +571,7 @@
                 Adubar
               </button>
               <button type="button" data-action="history" data-id="${p.id}" class="py-2.5 text-[10px] uppercase tracking-wider font-medium text-muted hover:text-ink hover:bg-stone transition-colors">
-                Ficha / IA
+                Diário
               </button>
               <button type="button" data-action="edit-plant" data-id="${p.id}" class="py-2.5 text-[10px] uppercase tracking-wider font-medium text-muted hover:text-ink hover:bg-stone transition-colors">
                 Editar
@@ -729,36 +732,36 @@
           </div>
         </div>
 
-        <!-- Seção de Análise Botânica IA Integrada na Ficha -->
-        <div class="border border-line p-4 sm:p-5 space-y-3.5 bg-paper/40">
-          <div class="flex items-center justify-between">
-            <p class="text-[10px] uppercase tracking-[0.16em] text-forest font-semibold">Consultoria Botânica (IA)</p>
-            <span class="text-[10px] text-muted">${p.photo ? 'Usa a foto cadastrada automaticamente' : 'Sem foto no cadastro'}</span>
-          </div>
-
-          <div>
-            <label class="block text-[10px] uppercase tracking-[0.12em] text-muted mb-1">Dúvida ou Sintoma Observado (Opcional)</label>
-            <textarea id="sheetDiagNotes" rows="2" placeholder="Ex.: Avaliar saúde geral, pontas secando, necessidade de troca de vaso..." class="w-full bg-white border border-line px-3 py-2 text-xs text-ink focus:outline-none focus:border-forest"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-[10px] uppercase tracking-[0.12em] text-muted mb-1">Foto Extra de Detalhe (Opcional — substitui a foto principal apenas nesta análise)</label>
-            <input type="file" id="sheetDiagPhoto" accept="image/*" class="w-full bg-white border border-line px-2.5 py-1.5 text-[11px] text-muted file:mr-2.5 file:py-1 file:px-2 file:border-0 file:text-[10px] file:uppercase file:bg-ink file:text-white cursor-pointer" />
-          </div>
-
-          <button type="button" id="runSheetDiagBtn" data-plant-id="${p.id}" class="w-full bg-forest hover:bg-forestDark text-white text-[11px] uppercase tracking-[0.14em] font-medium py-2.5 transition-colors">
-            Analisar ${p.name} com IA
-          </button>
-
-          <div id="sheetDiagResult" class="${p.lastDiagnosis ? '' : 'hidden'} pt-3 border-t border-line">
-            <p class="text-[10px] uppercase tracking-[0.14em] text-muted font-semibold mb-1.5">Último Parecer Técnico</p>
-            <div id="sheetDiagResultText" class="bg-white border border-line p-3.5 text-xs leading-relaxed text-ink whitespace-pre-wrap">${p.lastDiagnosis || ''}</div>
-          </div>
-        </div>
-
         <div>
           <p class="text-[10px] uppercase tracking-[0.14em] text-muted font-semibold mb-2">Diário de Cuidados</p>
-          <ul class="border-t border-line">${items || '<li class="py-3 text-xs text-muted">Sem registros ainda.</li>'}</ul>
+          <ul class="border-t border-line mb-6">${items || '<li class="py-3 text-xs text-muted">Sem registros ainda.</li>'}</ul>
+
+          <!-- Seção de Análise Botânica IA Integrada no Diário -->
+          <div class="border border-line p-4 sm:p-5 space-y-3.5 bg-paper/40">
+            <div class="flex items-center justify-between">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-forest font-semibold">Análise Botânica com IA</p>
+              <span class="text-[10px] text-muted">${p.photo ? 'Usa a foto e o diário da planta' : 'Sem foto cadastrada'}</span>
+            </div>
+
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.12em] text-muted mb-1">Dúvida ou Sintoma Observado (Opcional)</label>
+              <textarea id="sheetDiagNotes" rows="2" placeholder="Ex.: Avaliar saúde geral, pontas secando, necessidade de troca de vaso..." class="w-full bg-white border border-line px-3 py-2 text-xs text-ink focus:outline-none focus:border-forest"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.12em] text-muted mb-1">Foto Extra de Detalhe (Opcional)</label>
+              <input type="file" id="sheetDiagPhoto" accept="image/*" class="w-full bg-white border border-line px-2.5 py-1.5 text-[11px] text-muted file:mr-2.5 file:py-1 file:px-2 file:border-0 file:text-[10px] file:uppercase file:bg-ink file:text-white cursor-pointer" />
+            </div>
+
+            <button type="button" id="runSheetDiagBtn" data-plant-id="${p.id}" class="w-full bg-forest hover:bg-forestDark text-white text-[11px] uppercase tracking-[0.14em] font-medium py-2.5 transition-colors">
+              Analisar ${p.name} com IA
+            </button>
+
+            <div id="sheetDiagResult" class="${p.lastDiagnosis ? '' : 'hidden'} pt-3 border-t border-line">
+              <p class="text-[10px] uppercase tracking-[0.14em] text-muted font-semibold mb-1.5">Último Parecer Técnico</p>
+              <div id="sheetDiagResultText" class="bg-white border border-line p-3.5 text-xs leading-relaxed text-ink whitespace-pre-wrap">${p.lastDiagnosis || ''}</div>
+            </div>
+          </div>
         </div>
       `;
       openModal('historyModal');
@@ -977,14 +980,16 @@
 
       try {
         const parts = [];
-        let prompt = `Você é um botânico especialista em plantas ornamentais. Analise a ficha desta planta e responda em português de forma clara, técnica e objetiva:\n`;
+        const recentLogs = (plant.history || []).slice(0, 6).map(h => `${formatDateBR(h.date)}: ${h.action}`).join('; ');
+        let prompt = `Você é um botânico especialista em plantas ornamentais. Analise a ficha e o diário desta planta e responda em português de forma clara, técnica e objetiva:\n`;
         prompt += `- Nome: ${plant.name}\n`;
         prompt += `- Espécie: ${plant.species || 'Não informada'}\n`;
         prompt += `- Frequência de rega configurada: a cada ${plant.waterDays} dias (última rega em ${formatDateBR(plant.lastWater)})\n`;
         if (pot) prompt += `- Vaso atual: ${pot.name} (${pot.material}, ${pot.dimensions || 'dimensões não informadas'}, ${pot.drainage})\n`;
         if (plant.notes) prompt += `- Notas de cultivo: ${plant.notes}\n`;
+        if (recentLogs) prompt += `- Histórico recente do diário: ${recentLogs}\n`;
         if (notes) prompt += `- Observação/Dúvida atual do cultivador: ${notes}\n`;
-        prompt += `\nEstruture o parecer em: 1) Estado geral / Diagnóstico; 2) Avaliação do manejo (rega, vaso e substrato); 3) Recomendações práticas.`;
+        prompt += `\nEstruture o parecer em: 1) Estado geral / Diagnóstico; 2) Avaliação do manejo (rega, vaso e histórico); 3) Recomendações práticas.`;
         parts.push({ text: prompt });
 
         let imageDataUrl = '';
