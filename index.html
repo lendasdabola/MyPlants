@@ -23,31 +23,32 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-          },
           colors: {
             cream: {
-              50: '#FAF9F6',
+              50: '#F9F8F5',
               100: '#F2F0EA',
               200: '#E5E2D9',
             },
             moss: {
-              800: '#233D2E',
               900: '#182B20',
+              800: '#243D2E',
+              700: '#31523E',
             },
             sage: {
-              50: '#F3F6F4',
+              50: '#F2F6F3',
               100: '#E4ECE6',
-              500: '#426652',
-              600: '#2F4D3D',
+              500: '#557A64',
+              600: '#426652',
             },
             terracotta: {
-              100: '#F9EAE5',
+              100: '#F9EBE6',
               500: '#C2593F',
-              600: '#A3442C',
+              600: '#A6462F',
             }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
           }
         }
       }
@@ -56,8 +57,8 @@
 
   <style>
     body {
-      background-color: #FAF9F6;
-      color: #1F2421;
+      background-color: #F9F8F5;
+      color: #1E2421;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -74,49 +75,49 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-in {
-      animation: fadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .clean-card {
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .clean-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px -12px rgba(24, 43, 32, 0.12);
+      animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-sage-100 selection:text-moss-900">
 
-  <!-- Toast Flutuante -->
+  <!-- Toast de Feedback -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Input Oculto para Galeria de Fotos (iOS / Android / Desktop) -->
+  <!-- Input Oculto para Galeria Rápida do Card -->
   <input type="file" id="quick-card-photo-input" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*" class="hidden" />
 
   <!-- =====================================================================
-       CABEÇALHO MINIMALISTA
+       CABEÇALHO LIMPO E EXECUTIVO
   ====================================================================== -->
   <header class="sticky top-0 z-30 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Marca -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-[3px] bg-moss-900 text-cream-50 flex items-center justify-center shrink-0">
+      <!-- Marca (Botão de Retorno à Página Principal) -->
+      <button
+        type="button"
+        onclick="goToHome()"
+        title="Voltar para a página principal"
+        class="flex items-center gap-2.5 min-w-0 text-left group cursor-pointer focus:outline-none"
+      >
+        <div class="w-8 h-8 rounded-[3px] bg-moss-900 group-hover:bg-moss-800 flex items-center justify-center text-cream-50 shrink-0 transition-colors">
           <i data-lucide="sprout" class="w-4 h-4"></i>
         </div>
-        <h1 class="font-display text-lg sm:text-xl font-bold text-moss-900 tracking-tight truncate">
-          Meu Jardim
-        </h1>
-      </div>
+        <div class="min-w-0">
+          <h1 class="font-display text-base sm:text-lg font-bold tracking-tight text-moss-900 group-hover:text-sage-600 leading-none truncate transition-colors">
+            Meu Jardim
+          </h1>
+          <p class="text-[11px] text-stone-400 mt-0.5 hidden sm:block">Coleção &amp; Cuidados</p>
+        </div>
+      </button>
 
-      <!-- Busca & Ações -->
-      <div class="flex items-center gap-2 flex-1 max-w-xl justify-end">
-        <div class="relative flex-1 max-w-[220px] hidden sm:block">
+      <!-- Ações Principais -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="relative hidden sm:block w-52 md:w-60">
           <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
           <input
             type="text"
             id="search-input-desktop"
-            placeholder="Buscar..."
+            placeholder="Buscar planta ou vaso..."
             class="w-full pl-8 pr-3 py-1.5 bg-white border border-cream-200 rounded-[3px] text-xs text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-moss-900 transition-colors"
           />
         </div>
@@ -124,26 +125,26 @@
         <button
           type="button"
           onclick="openApiSettingsModal()"
-          title="Configurar chave Gemini"
-          class="p-2 bg-white hover:bg-cream-100 border border-cream-200 text-stone-600 hover:text-moss-900 rounded-[3px] transition-colors cursor-pointer shrink-0"
+          title="Chave API do Gemini"
+          class="inline-flex items-center justify-center bg-white hover:bg-cream-100 text-stone-600 border border-cream-200 w-8 h-8 rounded-[3px] transition-colors cursor-pointer"
         >
-          <i data-lucide="key-round" class="w-4 h-4"></i>
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
         </button>
 
         <button
           type="button"
           onclick="exportBackupJSON()"
-          title="Salvar backup permanente com todas as fotos"
-          class="p-2 bg-white hover:bg-cream-100 border border-cream-200 text-stone-600 hover:text-moss-900 rounded-[3px] transition-colors cursor-pointer shrink-0"
+          title="Salvar Backup"
+          class="inline-flex items-center justify-center bg-white hover:bg-cream-100 text-stone-600 border border-cream-200 w-8 h-8 rounded-[3px] transition-colors cursor-pointer"
         >
-          <i data-lucide="download" class="w-4 h-4"></i>
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
         </button>
 
         <button
           type="button"
-          id="header-primary-action-btn"
+          id="btn-header-primary-action"
           onclick="handleHeaderPrimaryAction()"
-          class="inline-flex items-center gap-1.5 bg-moss-900 hover:bg-moss-800 text-white font-medium text-xs px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer shrink-0"
+          class="inline-flex items-center gap-1.5 bg-moss-900 hover:bg-moss-800 text-cream-50 text-xs font-medium px-3.5 py-2 rounded-[3px] transition-colors cursor-pointer"
         >
           <i data-lucide="plus" class="w-3.5 h-3.5"></i>
           <span id="header-primary-action-label">Nova Planta</span>
@@ -153,8 +154,8 @@
 
     <!-- Sub-barra de Abas -->
     <div class="bg-white/70 border-t border-cream-200/80">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-        <div class="flex items-center gap-6">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-5 sm:gap-6 shrink-0">
           <button
             type="button"
             id="tab-btn-plants"
@@ -180,7 +181,7 @@
           type="button"
           id="btn-batch-photos"
           onclick="openGalleryWizardModal()"
-          class="text-[11px] font-medium text-sage-600 hover:text-moss-900 inline-flex items-center gap-1.5 py-1.5 cursor-pointer"
+          class="text-[11px] font-medium text-sage-600 hover:text-moss-900 inline-flex items-center gap-1.5 py-1.5 cursor-pointer shrink-0 ml-4"
         >
           <i data-lucide="image" class="w-3.5 h-3.5"></i>
           <span>Galeria de Fotos</span>
@@ -807,28 +808,13 @@
   </div>
 
   <!-- =====================================================================
-       JAVASCRIPT COMPLETO (COM MIGRAÇÃO AUTOMÁTICA DE VERSÕES E INDEXEDDB)
+       JAVASCRIPT COMPLETO (LIMPO E OTIMIZADO)
   ====================================================================== -->
   <script>
     const STORAGE_KEY = 'meu_jardim_botanico_master';
     const POTS_STORAGE_KEY = 'meu_jardim_vasos_master';
-    const LEGACY_PLANT_KEYS = [
-      'meu_jardim_botanico_master',
-      'meu_jardim_botanico_v5_completo',
-      'meu_jardim_botanico_v4_colecao_real',
-      'meu_jardim_botanico_v3_fotos_adubo',
-      'meu_jardim_botanico_v2_fotos_adubo',
-      'meu_jardim_botanico_v1'
-    ];
-    const LEGACY_POT_KEYS = [
-      'meu_jardim_vasos_master',
-      'meu_jardim_vasos_v5_completo',
-      'meu_jardim_vasos_v4_colecao_real',
-      'meu_jardim_vasos_v3'
-    ];
     const GEMINI_KEY_STORAGE = 'meu_jardim_gemini_key';
 
-    // IndexedDB para armazenamento robusto de muitas fotos sem limite de 5MB
     const IDB_NAME = 'MeuJardimPersistentDB';
     const IDB_STORE = 'appState';
 
@@ -884,7 +870,7 @@
       statusFilter: 'all',
       selectedPlantId: null,
       pendingCardPhotoPlantId: null,
-      formTempPhoto: undefined,
+      formTempPhoto: null,
       isGeminiLoading: false
     };
 
@@ -953,41 +939,42 @@
       const daysSince = Math.max(0, daysBetween(plant.lastFertilizedDate, today));
       const needsFertilize = daysSince >= interval;
 
-      let label = daysSince === 0 ? 'Hoje' : `Há ${daysSince}d`;
       return {
         daysSince,
         needsFertilize,
-        label,
+        label: daysSince === 0 ? 'Hoje' : `Há ${daysSince}d`,
         textClass: needsFertilize ? 'text-amber-700 font-medium' : 'text-stone-600'
       };
     }
 
     function getDefaultBotanicalPortrait(plant) {
-      const id = (plant.id || '').toLowerCase();
-      const name = `${plant.commonName || ''} ${plant.scientificName || ''}`.toLowerCase();
-      let motif = 'default';
+      const keyStr = `${plant.id || ''} ${plant.commonName || ''} ${plant.scientificName || ''}`.toLowerCase();
+      const matchers = [
+        [['begonia', 'begônia', 'maculata'], 'begonia_maculata'],
+        [['samambaia'], 'samambaia'],
+        [['twister', 'batom'], 'twister'],
+        [['gymnocalycium', 'cacto-estrela'], 'cacto_estrela'],
+        [['opuntia', 'orelha-de-coelho'], 'opuntia'],
+        [['ficus', 'tineke'], 'ficus'],
+        [['fascinator'], 'maranta_red'],
+        [['maranta-flor', 'riscada'], 'maranta_flor'],
+        [['melancia-laranja', 'cachepô laranja'], 'melancia_laranja'],
+        [['melancia-terracota', 'vaso terracota'], 'melancia_terracota'],
+        [['peperomia-estante'], 'scandens_estante'],
+        [['pimenta', 'capsicum'], 'pimenta'],
+        [['peperomia-melancia', 'muda'], 'peperomia_muda'],
+        [['angolensis', 'lança'], 'sansevieria'],
+        [['pendente'], 'pendente'],
+        [['monstera', 'costela'], 'monstera'],
+        [['dieffenbachia', 'comigo'], 'dieffenbachia'],
+        [['anthurium', 'antúrio'], 'anthurium'],
+        [['makoyana', 'kokedama'], 'maranta'],
+        [['tricolor', 'clusiifolia'], 'tricolor'],
+        [['scandens'], 'scandens']
+      ];
 
-      if (id.includes('begonia') || name.includes('begônia') || name.includes('maculata')) motif = 'begonia_maculata';
-      else if (id.includes('samambaia') || name.includes('samambaia')) motif = 'samambaia';
-      else if (id.includes('twister') || name.includes('twister') || name.includes('batom')) motif = 'twister';
-      else if (id.includes('gymnocalycium') || name.includes('cacto-estrela')) motif = 'cacto_estrela';
-      else if (id.includes('opuntia') || name.includes('orelha-de-coelho')) motif = 'opuntia';
-      else if (id.includes('ficus') || name.includes('tineke')) motif = 'ficus';
-      else if (id.includes('maranta-fascinator') || name.includes('fascinator')) motif = 'maranta_red';
-      else if (id.includes('maranta-flor') || name.includes('riscada')) motif = 'maranta_flor';
-      else if (id.includes('melancia-laranja') || name.includes('cachepô laranja')) motif = 'melancia_laranja';
-      else if (id.includes('melancia-terracota') || name.includes('vaso terracota')) motif = 'melancia_terracota';
-      else if (id.includes('peperomia-estante')) motif = 'scandens_estante';
-      else if (name.includes('pimenta') || name.includes('capsicum')) motif = 'pimenta';
-      else if (id.includes('peperomia-melancia') || name.includes('muda')) motif = 'peperomia_muda';
-      else if (name.includes('angolensis') || name.includes('lança')) motif = 'sansevieria';
-      else if (name.includes('pendente')) motif = 'pendente';
-      else if (name.includes('monstera') || name.includes('costela')) motif = 'monstera';
-      else if (name.includes('dieffenbachia') || name.includes('comigo')) motif = 'dieffenbachia';
-      else if (name.includes('anthurium') || name.includes('antúrio')) motif = 'anthurium';
-      else if (name.includes('makoyana') || name.includes('kokedama')) motif = 'maranta';
-      else if (name.includes('tricolor') || name.includes('clusiifolia')) motif = 'tricolor';
-      else if (name.includes('scandens')) motif = 'scandens';
+      const found = matchers.find(([terms]) => terms.some(t => keyStr.includes(t)));
+      const motif = found ? found[1] : 'default';
 
       const svgs = {
         begonia_maculata: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#EEF2EC"/><rect x="38" y="78" width="44" height="28" rx="3" fill="#2A4A35"/><line x1="48" y1="106" x2="48" y2="114" stroke="#C99A63" stroke-width="3"/><line x1="72" y1="106" x2="72" y2="114" stroke="#C99A63" stroke-width="3"/><path d="M54 78 L46 22 M66 78 L72 26" stroke="#36593E" stroke-width="2.2"/><path d="M48 48 C28 38 22 18 36 14 C46 18 50 34 48 48 Z" fill="#294D38"/><circle cx="34" cy="24" r="2.2" fill="#F4F6F0"/><circle cx="39" cy="31" r="2" fill="#F4F6F0"/><circle cx="33" cy="36" r="1.8" fill="#F4F6F0"/><path d="M68 44 C88 34 94 16 80 12 C70 16 66 30 68 44 Z" fill="#294D38"/><circle cx="80" cy="22" r="2.2" fill="#F4F6F0"/><circle cx="75" cy="29" r="2" fill="#F4F6F0"/><path d="M66 58 C84 52 92 40 82 34 C74 36 68 46 66 58 Z" fill="#6E2832"/></svg>`,
@@ -1458,9 +1445,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.plants));
         localStorage.setItem(POTS_STORAGE_KEY, JSON.stringify(state.pots));
-      } catch (e) {
-        // Caso o localStorage de 5MB encha por muitas fotos em alta, o IndexedDB já salvou tudo com segurança!
-      }
+      } catch (e) {}
     }
 
     function mergeSavedDataWithSeeds(savedPlants, savedPots) {
@@ -1485,7 +1470,6 @@
     }
 
     async function loadState() {
-      // 1. Tenta carregar do IndexedDB (maior capacidade e persistência)
       const idbSnapshot = await loadFromIndexedDB();
       if (idbSnapshot && Array.isArray(idbSnapshot.plants) && idbSnapshot.plants.length > 0) {
         const merged = mergeSavedDataWithSeeds(idbSnapshot.plants, idbSnapshot.pots);
@@ -1495,35 +1479,13 @@
         return;
       }
 
-      // 2. Procura em todas as chaves antigas e atuais do localStorage para nunca perder fotos
       let recoveredPlants = null;
       let recoveredPots = null;
 
-      for (const key of LEGACY_PLANT_KEYS) {
-        try {
-          const raw = localStorage.getItem(key);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              recoveredPlants = parsed;
-              break;
-            }
-          }
-        } catch (e) {}
-      }
-
-      for (const key of LEGACY_POT_KEYS) {
-        try {
-          const raw = localStorage.getItem(key);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              recoveredPots = parsed;
-              break;
-            }
-          }
-        } catch (e) {}
-      }
+      try {
+        recoveredPlants = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        recoveredPots = JSON.parse(localStorage.getItem(POTS_STORAGE_KEY) || 'null');
+      } catch (e) {}
 
       const merged = mergeSavedDataWithSeeds(recoveredPlants, recoveredPots);
       state.plants = merged.plants;
@@ -1610,8 +1572,14 @@
     }
 
     // =========================================================================
-    // NAVEGAÇÃO ENTRE ABAS & GESTÃO DE VASOS
+    // NAVEGAÇÃO ENTRE ABAS & RETORNO À PÁGINA PRINCIPAL
     // =========================================================================
+    function goToHome() {
+      resetFilters();
+      switchMainTab('plants');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function switchMainTab(tab) {
       state.activeTab = tab;
       const plantsView = document.getElementById('view-plants');
@@ -1715,7 +1683,7 @@
         const liters = calculatePotVolumeLiters(pot.diameterTop, pot.height, pot.diameterBottom);
 
         return `
-          <article class="clean-card bg-white rounded-[3px] border border-cream-200 hover:border-moss-900/50 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <article class="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md bg-white rounded-[3px] border border-cream-200 hover:border-moss-900/50 p-4 sm:p-5 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
               <div class="flex items-start justify-between gap-2">
                 <span class="text-[11px] font-medium px-2 py-0.5 rounded-[3px] ${
@@ -1881,7 +1849,7 @@
     }
 
     // =========================================================================
-    // DASHBOARD & CARDS LIMPOS DAS PLANTAS
+    // RESUMO & CARDS LIMPOS DAS PLANTAS
     // =========================================================================
     function updateDashboardStats() {
       const total = state.plants.length;
@@ -1942,7 +1910,7 @@
         return `
           <article
             onclick="openPlantDetailModal('${plant.id}')"
-            class="clean-card group bg-white rounded-[3px] border border-cream-200 hover:border-moss-900/50 p-4 sm:p-5 flex flex-col justify-between gap-4 cursor-pointer"
+            class="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md group bg-white rounded-[3px] border border-cream-200 hover:border-moss-900/50 p-4 sm:p-5 flex flex-col justify-between gap-4 cursor-pointer"
           >
             <!-- Cabeçalho do Card: Foto Circular + Nome + Vaso -->
             <div class="flex items-center gap-3.5 min-w-0">
@@ -2085,8 +2053,10 @@
     function resetFilters() {
       state.searchQuery = '';
       state.statusFilter = 'all';
-      document.getElementById('search-input-desktop').value = '';
-      document.getElementById('search-input-mobile').value = '';
+      const desktopSearch = document.getElementById('search-input-desktop');
+      const mobileSearch = document.getElementById('search-input-mobile');
+      if (desktopSearch) desktopSearch.value = '';
+      if (mobileSearch) mobileSearch.value = '';
       updateFilterButtonsUI();
       renderPlantsGrid();
     }
@@ -2619,7 +2589,7 @@
     }
 
     function clearFormPhoto() {
-      state.formTempPhoto = null;
+      state.formTempPhoto = '__REMOVE__';
       const input = document.getElementById('new-plant-photo');
       if (input) input.value = '';
       updateFormPhotoPreviewUI(null, 'Foto removida');
@@ -2670,7 +2640,7 @@
       document.getElementById('new-status').value = plant.status || '';
       document.getElementById('new-propagating').checked = Boolean(plant.isPropagating);
       populatePlantFormPotSelect(plant.id);
-      state.formTempPhoto = undefined;
+      state.formTempPhoto = null;
       updateFormPhotoPreviewUI(plant.photo, plant.photo ? 'Foto atual salva' : 'Nenhuma foto selecionada');
       document.getElementById('add-plant-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -2678,7 +2648,7 @@
 
     function closeAddPlantModal() {
       document.getElementById('add-plant-modal').classList.add('hidden');
-      state.formTempPhoto = undefined;
+      state.formTempPhoto = null;
       if (document.getElementById('plant-detail-modal').classList.contains('hidden')) {
         document.body.style.overflow = '';
       }
@@ -2709,8 +2679,8 @@
         if (!plant) return;
         Object.assign(plant, { commonName, scientificName, light, waterFreqDays, fertilizeIntervalDays, lastFertilizedDate, status, isPropagating });
         syncPotAssignment(plant.id);
-        if (state.formTempPhoto === null) plant.photo = null;
-        else if (typeof state.formTempPhoto === 'string') addPhotoToPlantHistory(plant, state.formTempPhoto, 'Foto atualizada');
+        if (state.formTempPhoto === '__REMOVE__') plant.photo = null;
+        else if (state.formTempPhoto) addPhotoToPlantHistory(plant, state.formTempPhoto, 'Foto atualizada');
         saveState();
         closeAddPlantModal();
         renderPlantsGrid();
@@ -2720,13 +2690,14 @@
       }
 
       const today = getRelativeDateISO(0);
+      const initialPhoto = state.formTempPhoto && state.formTempPhoto !== '__REMOVE__' ? state.formTempPhoto : null;
       const newPlant = {
         id: 'plant-' + Date.now(),
         commonName, scientificName, light, waterFreqDays,
         lastWatered: today,
         fertilizeIntervalDays, lastFertilizedDate, status, isPropagating,
-        photo: state.formTempPhoto || null,
-        photoHistory: state.formTempPhoto ? [{ id: 'ph-' + Date.now(), date: today, caption: 'Foto inicial', dataUrl: state.formTempPhoto }] : [],
+        photo: initialPhoto,
+        photoHistory: initialPhoto ? [{ id: 'ph-' + Date.now(), date: today, caption: 'Foto inicial', dataUrl: initialPhoto }] : [],
         geminiAdvice: null,
         checklist: { mist: false, fertilize: Boolean(lastFertilizedDate), rotate: false },
         logs: [{ id: 'l-' + Date.now(), date: today, type: 'Observação', note: status }]
