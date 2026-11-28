@@ -104,9 +104,6 @@
         <button type="button" data-tab="pots" class="nav-tab py-3.5 text-xs uppercase tracking-[0.14em] font-medium border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap transition-colors">
           Vasos
         </button>
-        <button type="button" data-tab="diagnosis" class="nav-tab py-3.5 text-xs uppercase tracking-[0.14em] font-medium border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap transition-colors">
-          Diagnóstico IA
-        </button>
         <button type="button" data-tab="settings" class="nav-tab py-3.5 text-xs uppercase tracking-[0.14em] font-medium border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap transition-colors">
           Dados &amp; API
         </button>
@@ -149,50 +146,7 @@
       <div id="potsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
     </section>
 
-    <!-- ABA 3: DIAGNÓSTICO IA -->
-    <section id="tab-diagnosis" class="hidden space-y-8">
-      <div class="pb-5 border-b border-line">
-        <p class="text-[11px] uppercase tracking-[0.18em] text-muted mb-1">Consultoria Botânica</p>
-        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">Diagnóstico por Imagem</h1>
-        <p class="text-xs text-muted mt-1.5">Envie uma fotografia ou descreva sintomas para análise técnica com Gemini</p>
-      </div>
-
-      <div class="bg-white border border-line p-6 sm:p-8 max-w-2xl space-y-6">
-        <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-muted font-medium mb-2">
-            Planta do Acervo (Opcional)
-          </label>
-          <select id="diagPlantSelect" class="w-full bg-paper border border-line px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-forest">
-            <option value="">— Análise avulsa / espécime não catalogado —</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-muted font-medium mb-2">
-            Fotografia da Folha, Caule ou Substrato
-          </label>
-          <input type="file" id="diagPhotoInput" accept="image/*" class="w-full bg-paper border border-line px-3.5 py-2 text-xs text-muted file:mr-4 file:py-1.5 file:px-3 file:border-0 file:text-xs file:uppercase file:tracking-wider file:bg-forest file:text-white cursor-pointer" />
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-muted font-medium mb-2">
-            Sintomas Observados &amp; Condições de Cultivo
-          </label>
-          <textarea id="diagNotes" rows="4" placeholder="Ex.: Bordas das folhas inferiores secando, substrato ainda úmido após 5 dias, luz indireta..." class="w-full bg-paper border border-line px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-forest"></textarea>
-        </div>
-
-        <button type="button" id="runDiagBtn" class="bg-forest hover:bg-forestDark text-white text-xs uppercase tracking-[0.14em] font-medium px-6 py-3.5 transition-colors">
-          Iniciar Análise Botânica
-        </button>
-
-        <div id="diagResult" class="hidden pt-6 border-t border-line">
-          <p class="text-[10px] uppercase tracking-[0.18em] text-forest font-semibold mb-3">Parecer Técnico</p>
-          <div id="diagResultText" class="bg-paper border border-line p-5 text-sm leading-relaxed text-ink whitespace-pre-wrap"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABA 4: DADOS & API -->
+    <!-- ABA 3: DADOS & API -->
     <section id="tab-settings" class="hidden space-y-8">
       <div class="pb-5 border-b border-line">
         <p class="text-[11px] uppercase tracking-[0.18em] text-muted mb-1">Configurações &amp; Arquivo</p>
@@ -224,7 +178,7 @@
         <div class="bg-white border border-line p-6 sm:p-7 space-y-4">
           <h2 class="font-serif text-2xl font-semibold text-ink">Chave da API Gemini</h2>
           <p class="text-xs text-muted leading-relaxed">
-            Armazenada exclusivamente no armazenamento local do seu dispositivo para habilitar a aba de Diagnóstico IA.
+            Armazenada exclusivamente no armazenamento local do seu dispositivo para habilitar a análise botânica dentro da ficha de cada planta.
           </p>
           <div class="space-y-3 pt-2">
             <input type="password" id="geminiKeyInput" placeholder="Cole sua Gemini API Key (AIza...)" class="w-full bg-paper border border-line px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-forest" />
@@ -320,17 +274,17 @@
           </button>
         </div>
       </form>
-    </div>
-  </div>
-
-  <!-- MODAL: HISTÓRICO DA PLANTA -->
+  <!-- MODAL: FICHA DA PLANTA (DIÁRIO & ANÁLISE IA) -->
   <div id="historyModal" class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-xs items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white border border-line w-full max-w-md p-6 sm:p-8 shadow-2xl my-auto">
+    <div class="bg-white border border-line w-full max-w-xl p-6 sm:p-8 shadow-2xl my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-4 mb-5 border-b border-line">
-        <h2 id="historyModalTitle" class="font-serif text-2xl font-semibold text-ink">Histórico</h2>
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.18em] text-muted">Ficha Botânica</p>
+          <h2 id="historyModalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Histórico</h2>
+        </div>
         <button type="button" data-close="historyModal" class="text-xs uppercase tracking-widest text-muted hover:text-ink px-2 py-1">Fechar</button>
       </div>
-      <div id="historyContent" class="space-y-4"></div>
+      <div id="historyContent" class="space-y-6"></div>
     </div>
   </div>
 
@@ -548,7 +502,6 @@
     window.renderAll = function() {
       renderPlants();
       renderPots();
-      populateDiagnosisSelect();
     };
 
     function renderPlants() {
@@ -615,7 +568,7 @@
                 Adubar
               </button>
               <button type="button" data-action="history" data-id="${p.id}" class="py-2.5 text-[10px] uppercase tracking-wider font-medium text-muted hover:text-ink hover:bg-stone transition-colors">
-                Diário
+                Ficha / IA
               </button>
               <button type="button" data-action="edit-plant" data-id="${p.id}" class="py-2.5 text-[10px] uppercase tracking-wider font-medium text-muted hover:text-ink hover:bg-stone transition-colors">
                 Editar
@@ -690,14 +643,6 @@
       }).join('');
     }
 
-    function populateDiagnosisSelect() {
-      const sel = document.getElementById('diagPlantSelect');
-      const current = sel.value;
-      sel.innerHTML = `<option value="">— Análise avulsa / espécime não catalogado —</option>` +
-        window.appState.plants.map(p => `<option value="${p.id}">${p.name} (${p.species || 'sem espécie'})</option>`).join('');
-      sel.value = current;
-    }
-
     function openPlantModal(id = null) {
       const form = document.getElementById('plantForm');
       form.reset();
@@ -760,17 +705,57 @@
     function openHistoryModal(id) {
       const p = window.appState.plants.find(x => x.id === id);
       if (!p) return;
+      const pot = window.appState.pots.find(v => v.id === p.potId);
       document.getElementById('historyModalTitle').textContent = p.name;
+
       const items = (p.history || []).map(h =>
         `<li class="flex justify-between py-2.5 border-b border-line text-xs">
           <span class="text-ink">${h.action}</span>
           <span class="text-muted font-medium">${formatDateBR(h.date)}</span>
         </li>`
       ).join('');
+
       document.getElementById('historyContent').innerHTML = `
-        <div class="bg-paper border border-line p-4 text-xs text-muted leading-relaxed">
-          ${p.notes || 'Nenhuma nota de cultivo registrada para esta espécie.'}
+        <div class="flex flex-col sm:flex-row gap-4 bg-paper border border-line p-4">
+          ${p.photo
+            ? `<img src="${p.photo}" alt="${p.name}" class="w-full sm:w-28 h-28 object-cover border border-line shrink-0" />`
+            : `<div class="w-full sm:w-28 h-28 bg-stone border border-line flex items-center justify-center text-[11px] font-serif italic text-muted shrink-0">Sem foto</div>`
+          }
+          <div class="space-y-1.5 text-xs flex-1">
+            <p class="font-serif italic text-base text-ink">${p.species || 'Espécie não especificada'}</p>
+            <p class="text-muted">Rega: a cada <strong class="text-ink">${p.waterDays} dias</strong> · Última: <strong class="text-ink">${formatDateBR(p.lastWater)}</strong></p>
+            <p class="text-muted">Vaso: <strong class="text-ink">${pot ? `${pot.name} (${pot.material})` : 'Sem vaso vinculado'}</strong></p>
+            <p class="text-muted pt-1 leading-relaxed">${p.notes || 'Sem notas de cultivo registradas.'}</p>
+          </div>
         </div>
+
+        <!-- Seção de Análise Botânica IA Integrada na Ficha -->
+        <div class="border border-line p-4 sm:p-5 space-y-3.5 bg-paper/40">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] uppercase tracking-[0.16em] text-forest font-semibold">Consultoria Botânica (IA)</p>
+            <span class="text-[10px] text-muted">${p.photo ? 'Usa a foto cadastrada automaticamente' : 'Sem foto no cadastro'}</span>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.12em] text-muted mb-1">Dúvida ou Sintoma Observado (Opcional)</label>
+            <textarea id="sheetDiagNotes" rows="2" placeholder="Ex.: Avaliar saúde geral, pontas secando, necessidade de troca de vaso..." class="w-full bg-white border border-line px-3 py-2 text-xs text-ink focus:outline-none focus:border-forest"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.12em] text-muted mb-1">Foto Extra de Detalhe (Opcional — substitui a foto principal apenas nesta análise)</label>
+            <input type="file" id="sheetDiagPhoto" accept="image/*" class="w-full bg-white border border-line px-2.5 py-1.5 text-[11px] text-muted file:mr-2.5 file:py-1 file:px-2 file:border-0 file:text-[10px] file:uppercase file:bg-ink file:text-white cursor-pointer" />
+          </div>
+
+          <button type="button" id="runSheetDiagBtn" data-plant-id="${p.id}" class="w-full bg-forest hover:bg-forestDark text-white text-[11px] uppercase tracking-[0.14em] font-medium py-2.5 transition-colors">
+            Analisar ${p.name} com IA
+          </button>
+
+          <div id="sheetDiagResult" class="${p.lastDiagnosis ? '' : 'hidden'} pt-3 border-t border-line">
+            <p class="text-[10px] uppercase tracking-[0.14em] text-muted font-semibold mb-1.5">Último Parecer Técnico</p>
+            <div id="sheetDiagResultText" class="bg-white border border-line p-3.5 text-xs leading-relaxed text-ink whitespace-pre-wrap">${p.lastDiagnosis || ''}</div>
+          </div>
+        </div>
+
         <div>
           <p class="text-[10px] uppercase tracking-[0.14em] text-muted font-semibold mb-2">Diário de Cuidados</p>
           <ul class="border-t border-line">${items || '<li class="py-3 text-xs text-muted">Sem registros ainda.</li>'}</ul>
@@ -963,45 +948,54 @@
       showToast('Chave da API Gemini salva localmente');
     });
 
-    document.getElementById('runDiagBtn').addEventListener('click', async () => {
+    document.getElementById('historyContent').addEventListener('click', async (e) => {
+      const btn = e.target.closest('#runSheetDiagBtn');
+      if (!btn) return;
+
       const apiKey = localStorage.getItem('meu_jardim_gemini_key');
       if (!apiKey) {
+        closeModal('historyModal');
         showToast('Configure sua chave da API Gemini na aba Dados & API');
         switchTab('settings');
         return;
       }
 
-      const plantId = document.getElementById('diagPlantSelect').value;
+      const plantId = btn.dataset.plantId;
       const plant = window.appState.plants.find(p => p.id === plantId);
-      const notes = document.getElementById('diagNotes').value.trim();
-      const fileInput = document.getElementById('diagPhotoInput');
-      const outWrap = document.getElementById('diagResult');
-      const outText = document.getElementById('diagResultText');
-      const btn = document.getElementById('runDiagBtn');
+      if (!plant) return;
 
-      if (!notes && (!fileInput.files || !fileInput.files[0])) {
-        showToast('Envie uma fotografia ou descreva os sintomas');
-        return;
-      }
+      const pot = window.appState.pots.find(v => v.id === plant.potId);
+      const notes = document.getElementById('sheetDiagNotes').value.trim();
+      const extraFile = document.getElementById('sheetDiagPhoto').files?.[0];
+      const outWrap = document.getElementById('sheetDiagResult');
+      const outText = document.getElementById('sheetDiagResultText');
 
       btn.disabled = true;
-      btn.textContent = 'Analisando espécime...';
+      btn.textContent = 'Analisando ficha botânica...';
       outWrap.classList.remove('hidden');
-      outText.textContent = 'Processando diagnóstico botânico...';
+      outText.textContent = 'Processando dados e imagem da planta...';
 
       try {
         const parts = [];
-        let prompt = `Você é um botânico especialista em plantas ornamentais de interior. Analise o caso abaixo de forma clara, técnica e objetiva em português:\n`;
-        if (plant) {
-          prompt += `- Planta catalogada: ${plant.name} (${plant.species || 'espécie não informada'}), rega a cada ${plant.waterDays} dias.\n`;
-        }
-        if (notes) prompt += `- Sintomas relatados: ${notes}\n`;
-        prompt += `\nEstruture o parecer em: 1) Diagnóstico provável; 2) Causas principais; 3) Protocolo de recuperação (rega, luz, substrato e poda).`;
+        let prompt = `Você é um botânico especialista em plantas ornamentais. Analise a ficha desta planta e responda em português de forma clara, técnica e objetiva:\n`;
+        prompt += `- Nome: ${plant.name}\n`;
+        prompt += `- Espécie: ${plant.species || 'Não informada'}\n`;
+        prompt += `- Frequência de rega configurada: a cada ${plant.waterDays} dias (última rega em ${formatDateBR(plant.lastWater)})\n`;
+        if (pot) prompt += `- Vaso atual: ${pot.name} (${pot.material}, ${pot.dimensions || 'dimensões não informadas'}, ${pot.drainage})\n`;
+        if (plant.notes) prompt += `- Notas de cultivo: ${plant.notes}\n`;
+        if (notes) prompt += `- Observação/Dúvida atual do cultivador: ${notes}\n`;
+        prompt += `\nEstruture o parecer em: 1) Estado geral / Diagnóstico; 2) Avaliação do manejo (rega, vaso e substrato); 3) Recomendações práticas.`;
         parts.push({ text: prompt });
 
-        if (fileInput.files && fileInput.files[0]) {
-          const dataUrl = await compressImage(fileInput.files[0], 800, 0.8);
-          const base64 = dataUrl.split(',')[1];
+        let imageDataUrl = '';
+        if (extraFile) {
+          imageDataUrl = await compressImage(extraFile, 800, 0.8);
+        } else if (plant.photo) {
+          imageDataUrl = plant.photo;
+        }
+
+        if (imageDataUrl && imageDataUrl.includes(',')) {
+          const base64 = imageDataUrl.split(',')[1];
           parts.push({ inline_data: { mime_type: 'image/jpeg', data: base64 } });
         }
 
@@ -1013,12 +1007,18 @@
 
         const data = await resp.json();
         if (data.error) throw new Error(data.error.message);
-        outText.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sem resposta gerada.';
+        const diagnosisText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sem resposta gerada.';
+        outText.textContent = diagnosisText;
+
+        plant.lastDiagnosis = diagnosisText;
+        plant.history = [{ date: todayISO(), action: 'Análise botânica (IA) realizada' }, ...(plant.history || [])];
+        saveLocalCache();
+        await window.cloudSync.savePlant(plant);
       } catch (err) {
         outText.textContent = 'Falha na análise: ' + err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Iniciar Análise Botânica';
+        btn.textContent = `Analisar ${plant.name} com IA`;
       }
     });
 
