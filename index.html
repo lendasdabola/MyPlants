@@ -1509,51 +1509,6 @@
       await pushDataToCloud();
       showToast('Adubação registrada!', `${plant.name} foi adubada hoje.`, 'success');
     }
-      el.plantModal.classList.remove('hidden');
-    }
-
-    function closePlantModal() {
-      el.plantModal.classList.add('hidden');
-    }
-
-    el.plantForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const id = el.plantId.value || `plant-${Date.now()}`;
-      const payload = {
-        id,
-        name: el.plantName.value.trim(),
-        species: el.plantSpecies.value.trim(),
-        location: el.plantLocation.value.trim(),
-        waterFreq: Math.max(1, Number(el.plantWaterFreq.value) || 4),
-        lastWatered: el.plantLastWatered.value,
-        potId: el.plantPotSelect.value,
-        notes: el.plantNotes.value.trim()
-      };
-
-      const index = appData.plants.findIndex((p) => p.id === id);
-      if (index >= 0) {
-        appData.plants[index] = payload;
-      } else {
-        appData.plants.unshift(payload);
-      }
-
-      appData.updatedAt = Date.now();
-      closePlantModal();
-      renderAll();
-      switchTab('plantas');
-      await pushDataToCloud();
-      showToast('Planta salva', `${payload.name} foi atualizada no seu jardim.`, 'success');
-    });
-
-    async function waterPlant(id) {
-      const plant = appData.plants.find((p) => p.id === id);
-      if (!plant) return;
-      plant.lastWatered = new Date().toISOString().split('T')[0];
-      appData.updatedAt = Date.now();
-      renderAll();
-      await pushDataToCloud();
-      showToast('Rega registrada!', `${plant.name} foi regada hoje.`, 'success');
-    }
 
     async function deletePlant(id) {
       const plant = appData.plants.find((p) => p.id === id);
