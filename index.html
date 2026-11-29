@@ -154,8 +154,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 22px;
-      padding-bottom: 22px;
+      padding-top: 18px;
+      padding-bottom: 14px;
       gap: 16px;
     }
 
@@ -172,6 +172,46 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    /* Top Section Navigation Tabs */
+    .main-nav {
+      display: flex;
+      gap: 0;
+      border-top: 1px solid var(--border-hairline);
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      border: none;
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 2px solid transparent;
+      background-color: transparent;
+      color: var(--ink-secondary);
+      padding: 11px 18px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-tab:last-child {
+      border-right: none;
+    }
+
+    .nav-tab.active {
+      color: var(--accent-forest);
+      background-color: var(--bg-surface);
+      border-bottom-color: var(--accent-forest);
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
     }
 
     /* Discreet Cloud Status Pill (Bottom-Right Box) */
@@ -267,9 +307,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      padding: 22px 0;
+      padding: 20px 0;
       border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .filter-tabs {
@@ -307,10 +347,10 @@
       border-color: var(--border-strong);
     }
 
-    /* Plants Grid */
+    /* Plants Grid (Desktop & Mobile 2 per row) */
     .plants-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 24px;
     }
 
@@ -321,6 +361,7 @@
       flex-direction: column;
       justify-content: space-between;
       transition: border-color 0.15s ease;
+      min-width: 0;
     }
 
     .plant-card:hover {
@@ -352,18 +393,20 @@
       align-items: center;
       justify-content: center;
       color: var(--ink-muted);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       gap: 8px;
+      padding: 8px;
+      text-align: center;
     }
 
     .card-body {
-      padding: 22px;
+      padding: 20px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .card-header-text {
@@ -386,6 +429,17 @@
       margin-top: 2px;
     }
 
+    .plant-pot-tag {
+      font-size: 0.7rem;
+      color: var(--accent-forest);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      padding: 3px 7px;
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
     /* Progress Bars on Preview Card */
     .care-tracks {
       display: flex;
@@ -405,6 +459,7 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 6px;
       font-size: 0.74rem;
     }
 
@@ -418,6 +473,7 @@
     .care-track-status {
       font-weight: 600;
       font-size: 0.72rem;
+      text-align: right;
     }
 
     .status-text-ok { color: var(--status-ok); }
@@ -446,6 +502,8 @@
       color: var(--ink-muted);
       display: flex;
       justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .card-actions {
@@ -457,7 +515,7 @@
     .card-actions button {
       border: none;
       border-right: 1px solid var(--border-hairline);
-      padding: 11px 8px;
+      padding: 11px 6px;
       font-size: 0.7rem;
       background-color: var(--bg-surface);
     }
@@ -472,6 +530,90 @@
       color: #FFFFFF;
     }
 
+    /* Vessels / Pots Grid */
+    .vessels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .vessel-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .vessel-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .vessel-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .vessel-specs {
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vessel-linked-box {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-paper);
+      padding: 12px;
+      font-size: 0.8rem;
+    }
+
+    .vessel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .vessel-actions button {
+      padding: 8px 10px;
+      font-size: 0.68rem;
+      flex: 1;
+    }
+
+    /* API & Connection Panel */
+    .api-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 820px;
+    }
+
+    .status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      font-size: 0.8rem;
+    }
+
+    /* Forms Grid */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
     /* Modals */
     .modal-backdrop {
       position: fixed;
@@ -481,7 +623,7 @@
       align-items: center;
       justify-content: center;
       z-index: 100;
-      padding: 24px 20px;
+      padding: 20px;
     }
 
     .modal-backdrop.open {
@@ -525,27 +667,73 @@
       gap: 20px;
     }
 
-    /* Forms */
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
+    /* Mobile: 2 plants per row */
     @media (max-width: 600px) {
       .container {
-        padding-left: max(20px, calc(16px + env(safe-area-inset-left)));
-        padding-right: max(20px, calc(16px + env(safe-area-inset-right)));
-      }
-      .form-grid-2 {
-        grid-template-columns: 1fr;
+        padding-left: max(14px, calc(12px + env(safe-area-inset-left)));
+        padding-right: max(14px, calc(12px + env(safe-area-inset-right)));
       }
       .header-inner {
         flex-wrap: wrap;
+        padding-top: 14px;
+        padding-bottom: 10px;
+      }
+      .brand-title {
+        font-size: 1.65rem;
+      }
+      .nav-tab {
+        padding: 10px 12px;
+        font-size: 0.68rem;
       }
       .search-box {
         width: 100%;
         min-width: 0;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .plants-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .card-cover {
+        height: 118px;
+      }
+      .card-body {
+        padding: 11px;
+        gap: 9px;
+      }
+      .plant-name {
+        font-size: 1.15rem;
+      }
+      .plant-scientific {
+        font-size: 0.82rem;
+      }
+      .care-tracks {
+        gap: 8px;
+        padding-top: 8px;
+      }
+      .care-track-header {
+        font-size: 0.64rem;
+      }
+      .care-track-status {
+        font-size: 0.62rem;
+      }
+      .card-meta {
+        font-size: 0.62rem;
+      }
+      .card-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+      .card-actions button {
+        padding: 8px 4px;
+        font-size: 0.6rem;
+        letter-spacing: 0.03em;
+      }
+      .card-actions button:last-child {
+        grid-column: 1 / -1;
+        border-right: none;
+        border-top: 1px solid var(--border-hairline);
       }
     }
 
@@ -563,6 +751,7 @@
     input[type="number"],
     input[type="date"],
     input[type="password"],
+    select,
     textarea {
       width: 100%;
       border: 1px solid var(--border-hairline);
@@ -573,7 +762,7 @@
       color: var(--ink-primary);
     }
 
-    input:focus, textarea:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--border-strong);
       background-color: #FFFFFF;
@@ -597,6 +786,7 @@
       align-items: center;
       margin-bottom: 12px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .detail-section-title {
@@ -698,9 +888,10 @@
 
     .empty-state {
       text-align: center;
-      padding: 60px 20px;
+      padding: 50px 20px;
       border: 1px dashed var(--border-hairline);
       color: var(--ink-secondary);
+      background-color: var(--bg-surface);
     }
   </style>
 </head>
@@ -711,29 +902,141 @@
       <h1 class="brand-title">Meu Jardim</h1>
 
       <div class="header-actions">
-        <button type="button" class="btn-icon-only" id="btn-open-settings" title="Backup e Configurações IA" aria-label="Backup e Configurações IA">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-        </button>
-        <button type="button" class="btn-primary" id="btn-open-new">+ Nova Planta</button>
+        <button type="button" class="btn-primary" id="btn-top-action">+ Nova Planta</button>
       </div>
+    </div>
+
+    <div class="container main-nav" id="main-nav">
+      <button type="button" class="nav-tab active" data-view="plants">Plantas</button>
+      <button type="button" class="nav-tab" data-view="vessels">Vasos</button>
+      <button type="button" class="nav-tab" data-view="api">API &amp; Conexão</button>
     </div>
   </header>
 
-  <main class="container">
-    <div class="filter-bar">
-      <div class="filter-tabs" id="filter-tabs">
-        <button type="button" class="filter-tab active" data-filter="all">Todas</button>
-        <button type="button" class="filter-tab" data-filter="water-due">Regar Hoje / Atrasadas</button>
-        <button type="button" class="filter-tab" data-filter="fert-due">Adubar Hoje / Atrasadas</button>
+  <main class="container" style="padding-top: 4px;">
+    <!-- VIEW 1: PLANTAS -->
+    <section id="view-plants" class="view-section active">
+      <div class="filter-bar">
+        <div class="filter-tabs" id="filter-tabs">
+          <button type="button" class="filter-tab active" data-filter="all">Todas</button>
+          <button type="button" class="filter-tab" data-filter="water-due">Regar Hoje / Atrasadas</button>
+          <button type="button" class="filter-tab" data-filter="fert-due">Adubar Hoje / Atrasadas</button>
+        </div>
+        <input type="text" id="search-input" class="search-box" placeholder="Filtrar por nome ou espécie...">
       </div>
-      <input type="text" id="search-input" class="search-box" placeholder="Filtrar por nome ou espécie...">
-    </div>
 
-    <div id="plants-grid" class="plants-grid"></div>
+      <div id="plants-grid" class="plants-grid"></div>
+    </section>
+
+    <!-- VIEW 2: VASOS CONECTADOS ÀS PLANTAS -->
+    <section id="view-vessels" class="view-section">
+      <div class="filter-bar">
+        <div>
+          <span class="detail-section-title">Inventário de Vasos &amp; Vínculo com Plantas</span>
+          <p style="font-size: 0.8rem; color: var(--ink-secondary); margin-top: 2px;">
+            Conecte cada vaso à planta ocupante para acompanhar substrato, tamanho e rega.
+          </p>
+        </div>
+        <button type="button" class="btn-primary" id="btn-open-new-vessel">+ Novo Vaso</button>
+      </div>
+
+      <div id="vessels-grid" class="vessels-grid"></div>
+    </section>
+
+    <!-- VIEW 3: API & CONEXÃO (GOOGLE DATABASE + GEMINI + BACKUP) -->
+    <section id="view-api" class="view-section" style="padding-top: 22px;">
+      <div class="api-panel">
+        <div class="status-banner">
+          <div>
+            <strong>Google Database (Firestore):</strong>
+            <span id="db-connection-summary">Projeto myplants-823d9</span>
+          </div>
+          <button type="button" id="btn-reconnect-db">Reconectar &amp; Sincronizar</button>
+        </div>
+
+        <!-- Gemini API -->
+        <div class="detail-section">
+          <div class="detail-section-header">
+            <span class="detail-section-title">API Google Gemini (Diagnóstico Botânico)</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 12px;">
+            A chave fica salva apenas no armazenamento local deste navegador.
+          </p>
+          <div class="form-grid-2">
+            <div>
+              <label for="input-gemini-key">Chave da API Gemini</label>
+              <input type="password" id="input-gemini-key" placeholder="Cole sua chave AIzaSy...">
+            </div>
+            <div>
+              <label for="select-gemini-model">Modelo Preferido</label>
+              <select id="select-gemini-model">
+                <option value="gemini-2.5-flash">gemini-2.5-flash (padrão)</option>
+                <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (rápido)</option>
+                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+            <button type="button" class="btn-primary" id="btn-save-gemini-config">Salvar Configuração Gemini</button>
+          </div>
+        </div>
+
+        <!-- Google Database / Firebase Config -->
+        <div class="detail-section">
+          <div class="detail-section-header">
+            <span class="detail-section-title">Conexão Google Database (Firebase / Firestore)</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 12px;">
+            Edite os parâmetros do projeto Firestore caso queira apontar para outro banco ou redefinir o padrão.
+          </p>
+          <div class="form-grid-2">
+            <div>
+              <label for="fb-api-key">Firebase API Key</label>
+              <input type="text" id="fb-api-key">
+            </div>
+            <div>
+              <label for="fb-project-id">Project ID</label>
+              <input type="text" id="fb-project-id">
+            </div>
+            <div>
+              <label for="fb-auth-domain">Auth Domain</label>
+              <input type="text" id="fb-auth-domain">
+            </div>
+            <div>
+              <label for="fb-storage-bucket">Storage Bucket</label>
+              <input type="text" id="fb-storage-bucket">
+            </div>
+            <div>
+              <label for="fb-messaging-sender-id">Messaging Sender ID</label>
+              <input type="text" id="fb-messaging-sender-id">
+            </div>
+            <div>
+              <label for="fb-app-id">App ID</label>
+              <input type="text" id="fb-app-id">
+            </div>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;">
+            <button type="button" id="btn-reset-fb-config">Restaurar Padrão myplants-823d9</button>
+            <button type="button" class="btn-primary" id="btn-save-fb-config">Salvar &amp; Conectar Banco</button>
+          </div>
+        </div>
+
+        <!-- Backup JSON -->
+        <div class="detail-section">
+          <div class="detail-section-header">
+            <span class="detail-section-title">Backup Portátil (.JSON)</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 12px;">
+            Exporta ou importa plantas, vasos, históricos de manejo e fotos.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn-primary" id="btn-export-json">Exportar Backup (.json)</button>
+            <label for="input-import-json" class="btn" style="margin: 0; cursor: pointer;">Importar Backup (.json)</label>
+            <input type="file" id="input-import-json" accept="application/json" style="display: none;">
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Discreet Cloud Status Box (Bottom Right) -->
@@ -755,7 +1058,7 @@
         <div class="form-grid-2">
           <div>
             <label for="plant-name">Nome Popular *</label>
-            <input type="text" id="plant-name" list="botanical-catalog-list" required placeholder="Ex: Costela-de-adão, Jiboia, Zamioculca..." autocomplete="off">
+            <input type="text" id="plant-name" list="botanical-catalog-list" required placeholder="Ex: Costela-de-adão, Jiboia..." autocomplete="off">
             <datalist id="botanical-catalog-list"></datalist>
           </div>
           <div>
@@ -787,6 +1090,13 @@
         </div>
 
         <div>
+          <label for="plant-vessel-select">Vaso Vinculado (opcional)</label>
+          <select id="plant-vessel-select">
+            <option value="">Sem vaso vinculado</option>
+          </select>
+        </div>
+
+        <div>
           <label for="plant-photo-input">Foto Inicial (opcional)</label>
           <input type="file" id="plant-photo-input" accept="image/*">
         </div>
@@ -799,6 +1109,58 @@
         <div style="display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-hairline);">
           <button type="button" id="btn-cancel-form">Cancelar</button>
           <button type="submit" class="btn-primary">Salvar Planta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Cadastrar / Editar Vaso -->
+  <div class="modal-backdrop" id="modal-vessel-form">
+    <div class="modal-panel" style="max-width: 540px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="vessel-form-title">Novo Vaso</h2>
+        <button type="button" class="btn-icon-only" id="btn-close-vessel-form" aria-label="Fechar">✕</button>
+      </div>
+      <form id="vessel-form" class="modal-body">
+        <input type="hidden" id="vessel-id">
+
+        <div class="form-grid-2">
+          <div>
+            <label for="vessel-name">Identificação / Nome *</label>
+            <input type="text" id="vessel-name" required placeholder="Ex: Vaso Cerâmica Sala, Cuia Varanda...">
+          </div>
+          <div>
+            <label for="vessel-material">Material</label>
+            <input type="text" id="vessel-material" placeholder="Ex: Cerâmica, Barro, Plástico, Fibra">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label for="vessel-size">Tamanho / Diâmetro</label>
+            <input type="text" id="vessel-size" placeholder="Ex: P (14 cm), M (22 cm), G (30 cm)">
+          </div>
+          <div>
+            <label for="vessel-substrate">Substrato / Drenagem</label>
+            <input type="text" id="vessel-substrate" placeholder="Ex: Terra vegetal + perlita + argila">
+          </div>
+        </div>
+
+        <div>
+          <label for="vessel-plant-select">Planta Conectada a Este Vaso</label>
+          <select id="vessel-plant-select">
+            <option value="">Vaso livre / sem planta vinculada</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="vessel-notes">Observações do Vaso</label>
+          <textarea id="vessel-notes" placeholder="Prato coletor, furo de drenagem, posição..."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-hairline);">
+          <button type="button" id="btn-cancel-vessel-form">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Vaso</button>
         </div>
       </form>
     </div>
@@ -821,13 +1183,14 @@
       <div class="modal-body">
         <div class="detail-section">
           <div class="detail-section-header">
-            <span class="detail-section-title">Ações Rápidas de Manejo</span>
+            <span class="detail-section-title">Ações Rápidas &amp; Vaso</span>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <button type="button" class="btn-primary" id="btn-detail-water">Registrar Rega Hoje</button>
             <button type="button" id="btn-detail-fert">Registrar Adubação Hoje</button>
           </div>
-          <p id="detail-notes" style="margin-top: 12px; font-size: 0.85rem; color: var(--ink-secondary);"></p>
+          <div id="detail-vessel-info" style="margin-top: 12px; font-size: 0.82rem; color: var(--ink-primary);"></div>
+          <p id="detail-notes" style="margin-top: 10px; font-size: 0.85rem; color: var(--ink-secondary);"></p>
         </div>
 
         <!-- Diário Fotográfico -->
@@ -881,48 +1244,10 @@
     </div>
   </div>
 
-  <!-- Modal: Backup & Chave Gemini -->
-  <div class="modal-backdrop" id="modal-settings">
-    <div class="modal-panel" style="max-width: 500px;">
-      <div class="modal-header">
-        <h2 class="modal-title">Backup &amp; Inteligência Botânica</h2>
-        <button type="button" class="btn-icon-only" id="btn-close-settings" aria-label="Fechar">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="detail-section">
-          <div class="detail-section-header">
-            <span class="detail-section-title">Chave da API Google Gemini</span>
-          </div>
-          <p style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 10px;">
-            Salva apenas localmente neste navegador para manter seu repositório público seguro.
-          </p>
-          <input type="password" id="input-gemini-key" placeholder="Cole sua chave AIzaSy...">
-          <div style="margin-top: 10px; display: flex; justify-content: flex-end;">
-            <button type="button" class="btn-primary" id="btn-save-gemini-key">Salvar Chave</button>
-          </div>
-        </div>
-
-        <div class="detail-section">
-          <div class="detail-section-header">
-            <span class="detail-section-title">Backup Portátil (.JSON)</span>
-          </div>
-          <p style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 12px;">
-            Exporte uma cópia de segurança com todas as plantas, históricos e fotos comprimidas.
-          </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <button type="button" class="btn-primary" id="btn-export-json">Exportar Backup (.json)</button>
-            <label for="input-import-json" class="btn" style="margin: 0; cursor: pointer;">Importar Backup (.json)</label>
-            <input type="file" id="input-import-json" accept="application/json" style="display: none;">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div id="toast" class="toast"></div>
 
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { initializeApp, deleteApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import {
       getFirestore,
@@ -934,7 +1259,7 @@
       getDocs
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-    const firebaseConfig = {
+    const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyAQ7s1rKMtcG9kH0LdDnJefHtT0qhrzlxs",
       authDomain: "myplants-823d9.firebaseapp.com",
       projectId: "myplants-823d9",
@@ -944,13 +1269,11 @@
       measurementId: "G-MKZLM8P0B9"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const plantsCollectionRef = collection(db, 'plants');
-
     const STORAGE_KEY = 'meu_jardim_plants';
+    const VESSELS_STORAGE_KEY = 'meu_jardim_vessels';
     const API_KEY_STORAGE = 'meu_jardim_gemini_key';
+    const GEMINI_MODEL_STORAGE = 'meu_jardim_gemini_model';
+    const FB_CONFIG_STORAGE = 'meu_jardim_firebase_config';
 
     const BOTANICAL_CATALOG = [
       { common: 'Costela-de-adão', scientific: 'Monstera deliciosa', water: 7, fert: 30, notes: 'Meia-sombra com boa claridade. Regar quando o topo do substrato secar.' },
@@ -1001,10 +1324,36 @@
     ];
 
     let plants = [];
+    let vessels = [];
+    let currentView = 'plants';
     let currentFilter = 'all';
     let searchQuery = '';
     let activePlantId = null;
-    let unsubscribeSnapshot = null;
+
+    let firebaseApp = null;
+    let auth = null;
+    let db = null;
+    let plantsCollectionRef = null;
+    let vesselsCollectionRef = null;
+    let unsubscribePlants = null;
+    let unsubscribeVessels = null;
+
+    function getFirebaseConfig() {
+      try {
+        const raw = localStorage.getItem(FB_CONFIG_STORAGE);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.projectId && parsed.apiKey) {
+            return { ...DEFAULT_FIREBASE_CONFIG, ...parsed };
+          }
+        }
+      } catch (_) {}
+      return { ...DEFAULT_FIREBASE_CONFIG };
+    }
+
+    function saveFirebaseConfig(cfg) {
+      localStorage.setItem(FB_CONFIG_STORAGE, JSON.stringify(cfg));
+    }
 
     // IndexedDB Local Cache
     const DB_NAME = 'MeuJardimDB';
@@ -1024,45 +1373,73 @@
       });
     }
 
-    async function saveLocalCache(list) {
+    async function saveLocalCache() {
       try {
         const idb = await openLocalDB();
         await new Promise((resolve, reject) => {
           const tx = idb.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put(list, 'all_plants');
+          tx.objectStore(STORE_NAME).put(plants, 'all_plants');
+          tx.objectStore(STORE_NAME).put(vessels, 'all_vessels');
           tx.oncomplete = resolve;
           tx.onerror = () => reject(tx.error);
         });
       } catch (_) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(plants));
+          localStorage.setItem(VESSELS_STORAGE_KEY, JSON.stringify(vessels));
         } catch (__) {}
       }
     }
 
     async function loadLocalCache() {
+      let loadedPlants = null;
+      let loadedVessels = null;
+
       try {
         const idb = await openLocalDB();
-        const data = await new Promise((resolve) => {
+        loadedPlants = await new Promise((resolve) => {
           const tx = idb.transaction(STORE_NAME, 'readonly');
           const req = tx.objectStore(STORE_NAME).get('all_plants');
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => resolve(null);
         });
-        if (Array.isArray(data) && data.length > 0) return data;
+        loadedVessels = await new Promise((resolve) => {
+          const tx = idb.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get('all_vessels');
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        });
       } catch (_) {}
 
-      const legacyKeys = [STORAGE_KEY, 'plants', 'meuJardim', 'my_plants'];
-      for (const key of legacyKeys) {
+      if (!Array.isArray(loadedPlants) || loadedPlants.length === 0) {
+        for (const key of [STORAGE_KEY, 'plants', 'meuJardim', 'my_plants']) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (Array.isArray(parsed) && parsed.length > 0) {
+                loadedPlants = parsed;
+                break;
+              }
+            }
+          } catch (_) {}
+        }
+      }
+
+      if (!Array.isArray(loadedVessels)) {
         try {
-          const raw = localStorage.getItem(key);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          const rawV = localStorage.getItem(VESSELS_STORAGE_KEY);
+          if (rawV) {
+            const parsedV = JSON.parse(rawV);
+            if (Array.isArray(parsedV)) loadedVessels = parsedV;
           }
         } catch (_) {}
       }
-      return null;
+
+      return {
+        plants: Array.isArray(loadedPlants) ? loadedPlants : null,
+        vessels: Array.isArray(loadedVessels) ? loadedVessels : null
+      };
     }
 
     function todayISO() {
@@ -1120,6 +1497,7 @@
         fertilizerInterval: item.fert,
         lastWatered: today,
         lastFertilized: today,
+        vesselId: '',
         notes: item.notes,
         photos: [],
         history: [
@@ -1130,14 +1508,25 @@
       }));
     }
 
+    function getStarterVessels(seedPlants) {
+      const firstPlant = seedPlants[0];
+      return [
+        {
+          id: 'vessel_1_ceramica',
+          name: 'Vaso Cerâmica M',
+          material: 'Cerâmica',
+          size: '22 cm',
+          substrate: 'Terra vegetal + casca de pinus + perlita',
+          plantId: firstPlant ? firstPlant.id : '',
+          notes: 'Prato coletor com argila expandida no fundo.'
+        }
+      ];
+    }
+
     function calculateSchedule(lastDateStr, intervalDays) {
       const interval = Math.max(1, Number(intervalDays) || 7);
       if (!lastDateStr) {
-        return {
-          status: 'late',
-          label: 'Pendente',
-          progressPercent: 100
-        };
+        return { status: 'late', label: 'Pendente', progressPercent: 100 };
       }
 
       const [y, m, d] = lastDateStr.split('-').map(Number);
@@ -1154,22 +1543,36 @@
         const lateDays = Math.abs(remainingDays);
         return {
           status: 'late',
-          label: lateDays === 1 ? 'Atrasada 1 dia' : `Atrasada ${lateDays} dias`,
+          label: lateDays === 1 ? 'Atrasada 1d' : `Atrasada ${lateDays}d`,
           progressPercent: 100
         };
       }
       if (remainingDays === 0) {
-        return {
-          status: 'due',
-          label: 'Vence hoje',
-          progressPercent: 100
-        };
+        return { status: 'due', label: 'Vence hoje', progressPercent: 100 };
       }
       return {
         status: 'ok',
-        label: remainingDays === 1 ? 'Em 1 dia' : `Em ${remainingDays} dias`,
+        label: remainingDays === 1 ? 'Em 1d' : `Em ${remainingDays}d`,
         progressPercent
       };
+    }
+
+    function getVesselForPlant(plant) {
+      if (!plant) return null;
+      if (plant.vesselId) {
+        const found = vessels.find((v) => v.id === plant.vesselId);
+        if (found) return found;
+      }
+      return vessels.find((v) => v.plantId === plant.id) || null;
+    }
+
+    function getPlantForVessel(vessel) {
+      if (!vessel) return null;
+      if (vessel.plantId) {
+        const found = plants.find((p) => p.id === vessel.plantId);
+        if (found) return found;
+      }
+      return plants.find((p) => p.vesselId === vessel.id) || null;
     }
 
     function compressImageFile(file, maxDim = 900, quality = 0.76) {
@@ -1205,36 +1608,90 @@
 
     // Cloud Sync Helpers
     async function syncSinglePlantToCloud(plant) {
-      await saveLocalCache(plants);
+      await saveLocalCache();
+      if (!plantsCollectionRef) return;
       try {
         await setDoc(doc(plantsCollectionRef, plant.id), plant);
       } catch (err) {
-        console.error('Erro ao salvar no Firestore:', err);
-        showToast('Salvo localmente (verifique conexão com nuvem)');
+        console.error('Erro ao salvar planta no Firestore:', err);
+        showToast('Salvo localmente (verifique conexão com banco)');
       }
     }
 
-    async function syncAllPlantsToCloud(list) {
-      await saveLocalCache(list);
-      for (const item of list) {
+    async function syncSingleVesselToCloud(vessel) {
+      await saveLocalCache();
+      if (!vesselsCollectionRef) return;
+      try {
+        await setDoc(doc(vesselsCollectionRef, vessel.id), vessel);
+      } catch (err) {
+        console.error('Erro ao salvar vaso no Firestore:', err);
+        showToast('Vaso salvo localmente');
+      }
+    }
+
+    async function syncAllToCloud() {
+      await saveLocalCache();
+      if (!plantsCollectionRef || !vesselsCollectionRef) return;
+      for (const item of plants) {
         try {
           await setDoc(doc(plantsCollectionRef, item.id), item);
         } catch (err) {
-          console.error('Erro ao sincronizar item:', err);
+          console.error('Erro ao sincronizar planta:', err);
+        }
+      }
+      for (const v of vessels) {
+        try {
+          await setDoc(doc(vesselsCollectionRef, v.id), v);
+        } catch (err) {
+          console.error('Erro ao sincronizar vaso:', err);
         }
       }
     }
 
     async function deletePlantFromCloud(plantId) {
-      await saveLocalCache(plants);
+      await saveLocalCache();
+      if (!plantsCollectionRef) return;
       try {
         await deleteDoc(doc(plantsCollectionRef, plantId));
       } catch (err) {
-        console.error('Erro ao excluir no Firestore:', err);
+        console.error('Erro ao excluir planta no Firestore:', err);
       }
     }
 
-    // Render Main Grid
+    async function deleteVesselFromCloud(vesselId) {
+      await saveLocalCache();
+      if (!vesselsCollectionRef) return;
+      try {
+        await deleteDoc(doc(vesselsCollectionRef, vesselId));
+      } catch (err) {
+        console.error('Erro ao excluir vaso no Firestore:', err);
+      }
+    }
+
+    // Navigation between views
+    function switchView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.nav-tab').forEach((tab) => {
+        tab.classList.toggle('active', tab.dataset.view === viewName);
+      });
+      document.querySelectorAll('.view-section').forEach((sec) => {
+        sec.classList.toggle('active', sec.id === `view-${viewName}`);
+      });
+
+      const topBtn = document.getElementById('btn-top-action');
+      if (viewName === 'vessels') {
+        topBtn.textContent = '+ Novo Vaso';
+        renderVesselsGrid();
+      } else if (viewName === 'api') {
+        topBtn.textContent = '+ Nova Planta';
+        populateApiFields();
+      } else {
+        topBtn.textContent = '+ Nova Planta';
+        renderPlantsGrid();
+      }
+    }
+
+    // Render Plants Grid
     function renderPlantsGrid() {
       const grid = document.getElementById('plants-grid');
       if (!grid) return;
@@ -1269,6 +1726,7 @@
         const water = calculateSchedule(plant.lastWatered, plant.waterInterval);
         const fert = calculateSchedule(plant.lastFertilized, plant.fertilizerInterval);
         const coverPhoto = plant.photos && plant.photos.length > 0 ? plant.photos[0].dataUrl : null;
+        const linkedVessel = getVesselForPlant(plant);
 
         return `
           <article class="plant-card" data-id="${escapeHTML(plant.id)}">
@@ -1278,12 +1736,12 @@
                   coverPhoto
                     ? `<img src="${coverPhoto}" alt="${escapeHTML(plant.name)}" loading="lazy">`
                     : `<div class="card-cover-placeholder">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                           <rect x="3" y="3" width="18" height="18"/>
                           <circle cx="8.5" cy="8.5" r="1.5"/>
                           <polyline points="21 15 16 10 5 21"/>
                         </svg>
-                        <span>Sem registro fotográfico</span>
+                        <span>Sem foto</span>
                       </div>`
                 }
               </div>
@@ -1292,6 +1750,7 @@
                 <div class="card-header-text" data-action="open-detail" data-id="${escapeHTML(plant.id)}">
                   <h3 class="plant-name">${escapeHTML(plant.name)}</h3>
                   ${plant.scientific ? `<div class="plant-scientific">${escapeHTML(plant.scientific)}</div>` : ''}
+                  ${linkedVessel ? `<span class="plant-pot-tag">Vaso: ${escapeHTML(linkedVessel.name)}</span>` : ''}
                 </div>
 
                 <div class="care-tracks">
@@ -1317,7 +1776,7 @@
                 </div>
 
                 <div class="card-meta">
-                  <span>Últ. rega: ${formatDateBR(plant.lastWatered)}</span>
+                  <span>Rega: ${formatDateBR(plant.lastWatered)}</span>
                   <span>Fotos: ${(plant.photos || []).length}</span>
                 </div>
               </div>
@@ -1333,7 +1792,70 @@
       }).join('');
     }
 
-    // Quick Actions
+    // Render Vessels Grid connected to Plants
+    function renderVesselsGrid() {
+      const grid = document.getElementById('vessels-grid');
+      if (!grid) return;
+
+      if (!vessels || vessels.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 6px;">Nenhum vaso cadastrado</p>
+            <p style="font-size: 0.82rem;">Clique em <strong>+ Novo Vaso</strong> para cadastrar e vincular a uma planta.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = vessels.map((vessel) => {
+        const linkedPlant = getPlantForVessel(vessel);
+        const waterInfo = linkedPlant ? calculateSchedule(linkedPlant.lastWatered, linkedPlant.waterInterval) : null;
+
+        return `
+          <article class="vessel-card">
+            <div>
+              <h3 class="vessel-title">${escapeHTML(vessel.name)}</h3>
+              <div class="vessel-specs" style="margin-top: 8px;">
+                ${vessel.material ? `<span><strong>Material:</strong> ${escapeHTML(vessel.material)}</span>` : ''}
+                ${vessel.size ? `<span><strong>Tamanho:</strong> ${escapeHTML(vessel.size)}</span>` : ''}
+                ${vessel.substrate ? `<span><strong>Substrato:</strong> ${escapeHTML(vessel.substrate)}</span>` : ''}
+                ${vessel.notes ? `<span><strong>Obs.:</strong> ${escapeHTML(vessel.notes)}</span>` : ''}
+              </div>
+
+              <div class="vessel-linked-box" style="margin-top: 12px;">
+                ${
+                  linkedPlant
+                    ? `
+                      <div style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-weight: 700;">Planta Conectada</div>
+                      <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; margin-top: 2px;">${escapeHTML(linkedPlant.name)}</div>
+                      ${linkedPlant.scientific ? `<div style="font-style: italic; font-size: 0.85rem; color: var(--ink-secondary);">${escapeHTML(linkedPlant.scientific)}</div>` : ''}
+                      <div style="margin-top: 6px; font-size: 0.74rem;">
+                        <strong>Rega:</strong> <span class="status-text-${waterInfo.status}">${waterInfo.label}</span> (última: ${formatDateBR(linkedPlant.lastWatered)})
+                      </div>
+                    `
+                    : `<span style="color: var(--ink-muted);">Nenhuma planta vinculada a este vaso.</span>`
+                }
+              </div>
+            </div>
+
+            <div class="vessel-actions">
+              ${
+                linkedPlant
+                  ? `
+                    <button type="button" class="btn-primary" data-vessel-action="water-plant" data-plant-id="${escapeHTML(linkedPlant.id)}">Regar Planta</button>
+                    <button type="button" data-vessel-action="open-plant" data-plant-id="${escapeHTML(linkedPlant.id)}">Ver Planta</button>
+                  `
+                  : ''
+              }
+              <button type="button" data-vessel-action="edit" data-vessel-id="${escapeHTML(vessel.id)}">Editar</button>
+              <button type="button" class="btn-danger" data-vessel-action="delete" data-vessel-id="${escapeHTML(vessel.id)}">Excluir</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Quick Care Event
     async function registerCareEvent(plantId, type) {
       const plant = plants.find((p) => p.id === plantId);
       if (!plant) return;
@@ -1353,20 +1875,31 @@
       });
 
       renderPlantsGrid();
-      if (activePlantId === plantId) {
-        renderDetailModal(plantId);
-      }
+      if (currentView === 'vessels') renderVesselsGrid();
+      if (activePlantId === plantId) renderDetailModal(plantId);
+
       await syncSinglePlantToCloud(plant);
       showToast(type === 'water' ? `Rega registrada: ${plant.name}` : `Adubação registrada: ${plant.name}`);
     }
 
-    // Form Modal
+    // Plant Form Modal
+    function populateVesselSelectForPlant(selectedVesselId = '') {
+      const select = document.getElementById('plant-vessel-select');
+      if (!select) return;
+      select.innerHTML = `<option value="">Sem vaso vinculado</option>` + vessels.map((v) => {
+        const holder = getPlantForVessel(v);
+        const suffix = holder && holder.vesselId === v.id && v.id !== selectedVesselId ? ` (em uso: ${holder.name})` : '';
+        return `<option value="${escapeHTML(v.id)}" ${v.id === selectedVesselId ? 'selected' : ''}>${escapeHTML(v.name)}${escapeHTML(suffix)}</option>`;
+      }).join('');
+    }
+
     function openPlantFormModal(plant = null) {
       const modal = document.getElementById('modal-plant-form');
       const title = document.getElementById('form-modal-title');
       document.getElementById('plant-form').reset();
 
       if (plant) {
+        const linkedVessel = getVesselForPlant(plant);
         title.textContent = 'Editar Planta';
         document.getElementById('plant-id').value = plant.id;
         document.getElementById('plant-name').value = plant.name || '';
@@ -1376,17 +1909,19 @@
         document.getElementById('plant-last-water').value = plant.lastWatered || '';
         document.getElementById('plant-last-fert').value = plant.lastFertilized || '';
         document.getElementById('plant-notes').value = plant.notes || '';
+        populateVesselSelectForPlant(linkedVessel ? linkedVessel.id : '');
       } else {
         title.textContent = 'Nova Planta';
         document.getElementById('plant-id').value = '';
         document.getElementById('plant-last-water').value = todayISO();
         document.getElementById('plant-last-fert').value = todayISO();
+        populateVesselSelectForPlant('');
       }
 
       modal.classList.add('open');
     }
 
-    async function handleFormSubmit(e) {
+    async function handlePlantFormSubmit(e) {
       e.preventDefault();
       const id = document.getElementById('plant-id').value.trim();
       const name = document.getElementById('plant-name').value.trim();
@@ -1395,6 +1930,7 @@
       const fertilizerInterval = parseInt(document.getElementById('plant-fert-interval').value, 10) || 30;
       const lastWatered = document.getElementById('plant-last-water').value || todayISO();
       const lastFertilized = document.getElementById('plant-last-fert').value || todayISO();
+      const selectedVesselId = document.getElementById('plant-vessel-select').value;
       const notes = document.getElementById('plant-notes').value.trim();
       const photoFile = document.getElementById('plant-photo-input').files[0];
 
@@ -1404,11 +1940,7 @@
       if (photoFile) {
         try {
           const dataUrl = await compressImageFile(photoFile);
-          initialPhoto = {
-            id: `photo_${Date.now()}`,
-            date: todayISO(),
-            dataUrl
-          };
+          initialPhoto = { id: `photo_${Date.now()}`, date: todayISO(), dataUrl };
         } catch (err) {
           console.error(err);
           showToast('Não foi possível processar a imagem');
@@ -1425,6 +1957,7 @@
           targetPlant.fertilizerInterval = fertilizerInterval;
           targetPlant.lastWatered = lastWatered;
           targetPlant.lastFertilized = lastFertilized;
+          targetPlant.vesselId = selectedVesselId || '';
           targetPlant.notes = notes;
           if (initialPhoto) {
             targetPlant.photos = [initialPhoto, ...(targetPlant.photos || [])];
@@ -1439,6 +1972,7 @@
           fertilizerInterval,
           lastWatered,
           lastFertilized,
+          vesselId: selectedVesselId || '',
           notes,
           photos: initialPhoto ? [initialPhoto] : [],
           history: [
@@ -1450,15 +1984,127 @@
         plants.unshift(targetPlant);
       }
 
+      // Keep bidirectional vessel link in sync
+      if (targetPlant) {
+        vessels.forEach((v) => {
+          if (v.id === selectedVesselId) {
+            v.plantId = targetPlant.id;
+          } else if (v.plantId === targetPlant.id) {
+            v.plantId = '';
+          }
+        });
+      }
+
       document.getElementById('modal-plant-form').classList.remove('open');
       renderPlantsGrid();
+      if (currentView === 'vessels') renderVesselsGrid();
+
       if (targetPlant) {
-        await syncSinglePlantToCloud(targetPlant);
+        await syncAllToCloud();
         if (activePlantId === targetPlant.id) {
           renderDetailModal(targetPlant.id);
         }
       }
       showToast(id ? 'Planta atualizada' : 'Planta adicionada ao jardim');
+    }
+
+    // Vessel Form Modal
+    function populatePlantSelectForVessel(selectedPlantId = '') {
+      const select = document.getElementById('vessel-plant-select');
+      if (!select) return;
+      select.innerHTML = `<option value="">Vaso livre / sem planta vinculada</option>` + plants.map((p) => {
+        return `<option value="${escapeHTML(p.id)}" ${p.id === selectedPlantId ? 'selected' : ''}>${escapeHTML(p.name)}${p.scientific ? ` (${escapeHTML(p.scientific)})` : ''}</option>`;
+      }).join('');
+    }
+
+    function openVesselFormModal(vessel = null) {
+      const modal = document.getElementById('modal-vessel-form');
+      const title = document.getElementById('vessel-form-title');
+      document.getElementById('vessel-form').reset();
+
+      if (vessel) {
+        const holder = getPlantForVessel(vessel);
+        title.textContent = 'Editar Vaso';
+        document.getElementById('vessel-id').value = vessel.id;
+        document.getElementById('vessel-name').value = vessel.name || '';
+        document.getElementById('vessel-material').value = vessel.material || '';
+        document.getElementById('vessel-size').value = vessel.size || '';
+        document.getElementById('vessel-substrate').value = vessel.substrate || '';
+        document.getElementById('vessel-notes').value = vessel.notes || '';
+        populatePlantSelectForVessel(holder ? holder.id : '');
+      } else {
+        title.textContent = 'Novo Vaso';
+        document.getElementById('vessel-id').value = '';
+        populatePlantSelectForVessel('');
+      }
+
+      modal.classList.add('open');
+    }
+
+    async function handleVesselFormSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('vessel-id').value.trim();
+      const name = document.getElementById('vessel-name').value.trim();
+      const material = document.getElementById('vessel-material').value.trim();
+      const size = document.getElementById('vessel-size').value.trim();
+      const substrate = document.getElementById('vessel-substrate').value.trim();
+      const selectedPlantId = document.getElementById('vessel-plant-select').value;
+      const notes = document.getElementById('vessel-notes').value.trim();
+
+      if (!name) return;
+
+      let targetVessel;
+      if (id) {
+        targetVessel = vessels.find((v) => v.id === id);
+        if (targetVessel) {
+          targetVessel.name = name;
+          targetVessel.material = material;
+          targetVessel.size = size;
+          targetVessel.substrate = substrate;
+          targetVessel.plantId = selectedPlantId || '';
+          targetVessel.notes = notes;
+        }
+      } else {
+        targetVessel = {
+          id: `vessel_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          name,
+          material,
+          size,
+          substrate,
+          plantId: selectedPlantId || '',
+          notes
+        };
+        vessels.unshift(targetVessel);
+      }
+
+      // Sync plant.vesselId
+      if (targetVessel) {
+        plants.forEach((p) => {
+          if (p.id === selectedPlantId) {
+            p.vesselId = targetVessel.id;
+          } else if (p.vesselId === targetVessel.id) {
+            p.vesselId = '';
+          }
+        });
+      }
+
+      document.getElementById('modal-vessel-form').classList.remove('open');
+      renderVesselsGrid();
+      renderPlantsGrid();
+      await syncAllToCloud();
+      showToast(id ? 'Vaso atualizado' : 'Vaso cadastrado');
+    }
+
+    async function handleDeleteVessel(vesselId) {
+      vessels = vessels.filter((v) => v.id !== vesselId);
+      plants.forEach((p) => {
+        if (p.vesselId === vesselId) p.vesselId = '';
+      });
+      renderVesselsGrid();
+      renderPlantsGrid();
+      await deleteVesselFromCloud(vesselId);
+      await syncAllToCloud();
+      showToast('Vaso excluído');
     }
 
     // Detail Modal
@@ -1472,6 +2118,14 @@
       document.getElementById('detail-notes').textContent = plant.notes || 'Sem observações de cultivo cadastradas.';
       document.getElementById('btn-run-gemini').textContent = `Analisar ${plant.name} com IA`;
       document.getElementById('gemini-output-box').textContent = plant.lastDiagnosis || 'Nenhuma análise salva ainda.';
+
+      const linkedVessel = getVesselForPlant(plant);
+      const vesselInfoEl = document.getElementById('detail-vessel-info');
+      if (linkedVessel) {
+        vesselInfoEl.innerHTML = `<strong>Vaso conectado:</strong> ${escapeHTML(linkedVessel.name)}${linkedVessel.size ? ` (${escapeHTML(linkedVessel.size)})` : ''}${linkedVessel.substrate ? ` — ${escapeHTML(linkedVessel.substrate)}` : ''}`;
+      } else {
+        vesselInfoEl.innerHTML = `<span style="color: var(--ink-muted);">Sem vaso conectado (edite a planta para vincular um vaso).</span>`;
+      }
 
       const gallery = document.getElementById('detail-photo-gallery');
       const photos = plant.photos || [];
@@ -1556,10 +2210,15 @@
       if (!activePlantId) return;
       const idToDelete = activePlantId;
       plants = plants.filter((p) => p.id !== idToDelete);
+      vessels.forEach((v) => {
+        if (v.plantId === idToDelete) v.plantId = '';
+      });
       activePlantId = null;
       document.getElementById('modal-plant-detail').classList.remove('open');
       renderPlantsGrid();
+      renderVesselsGrid();
       await deletePlantFromCloud(idToDelete);
+      await syncAllToCloud();
       showToast('Planta excluída');
     }
 
@@ -1589,21 +2248,17 @@
       );
 
       if (match) {
-        if (!sciInput.value.trim()) {
-          sciInput.value = match.scientific;
-        }
+        if (!sciInput.value.trim()) sciInput.value = match.scientific;
         if (!document.getElementById('plant-id').value) {
           waterInput.value = match.water;
           fertInput.value = match.fert;
-          if (!notesInput.value.trim() && match.notes) {
-            notesInput.value = match.notes;
-          }
+          if (!notesInput.value.trim() && match.notes) notesInput.value = match.notes;
         }
         showToast(`Catalogado: ${match.scientific}`);
       }
     }
 
-    // Gemini Botanical Analysis with Fallback
+    // Gemini Botanical Analysis
     async function handleGeminiEvaluate() {
       if (!activePlantId) return;
       const plant = plants.find((p) => p.id === activePlantId);
@@ -1611,7 +2266,7 @@
 
       const apiKey = localStorage.getItem(API_KEY_STORAGE)?.trim();
       if (!apiKey) {
-        showToast('Configure sua chave Gemini no ícone no topo');
+        showToast('Configure sua chave Gemini na aba API & Conexão');
         return;
       }
 
@@ -1632,6 +2287,7 @@
           imageDataUrl = plant.photos[0].dataUrl;
         }
 
+        const linkedVessel = getVesselForPlant(plant);
         const recentLogs = (plant.history || [])
           .slice(0, 6)
           .map((h) => `${formatDateBR(h.date)}: ${h.type === 'water' ? 'Rega' : 'Adubação'}`)
@@ -1640,6 +2296,7 @@
         const prompt = [
           'Você é um botânico especialista em plantas ornamentais.',
           `Planta: ${plant.name}${plant.scientific ? ` (${plant.scientific})` : ''}.`,
+          linkedVessel ? `Vaso: ${linkedVessel.name} (${linkedVessel.material || 'material não informado'}, substrato: ${linkedVessel.substrate || 'não informado'}).` : '',
           `Ciclo configurado: rega a cada ${plant.waterInterval} dias, adubação a cada ${plant.fertilizerInterval} dias.`,
           recentLogs ? `Histórico recente: ${recentLogs}.` : '',
           plant.notes ? `Observações fixas da ficha: ${plant.notes}.` : '',
@@ -1659,7 +2316,8 @@
           });
         }
 
-        const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+        const preferredModel = localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-2.5-flash';
+        const models = Array.from(new Set([preferredModel, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash']));
         let diagnosis = '';
         let lastError = null;
 
@@ -1670,9 +2328,7 @@
               {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  contents: [{ parts }]
-                })
+                body: JSON.stringify({ contents: [{ parts }] })
               }
             );
 
@@ -1709,7 +2365,12 @@
 
     // Export / Import JSON
     function handleExportJSON() {
-      const blob = new Blob([JSON.stringify(plants, null, 2)], { type: 'application/json' });
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        plants,
+        vessels
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1725,10 +2386,21 @@
       try {
         const text = await file.text();
         const imported = JSON.parse(text);
-        if (!Array.isArray(imported)) throw new Error('Formato inválido');
-        plants = imported;
+
+        if (Array.isArray(imported)) {
+          plants = imported;
+        } else if (imported && Array.isArray(imported.plants)) {
+          plants = imported.plants;
+          if (Array.isArray(imported.vessels)) {
+            vessels = imported.vessels;
+          }
+        } else {
+          throw new Error('Formato inválido');
+        }
+
         renderPlantsGrid();
-        await syncAllPlantsToCloud(plants);
+        renderVesselsGrid();
+        await syncAllToCloud();
         showToast('Backup importado e sincronizado!');
       } catch (err) {
         console.error(err);
@@ -1738,74 +2410,152 @@
       }
     }
 
-    // Cloud Boot & Realtime Listener
-    async function initApp() {
+    // API & DB Config UI
+    function populateApiFields() {
+      const cfg = getFirebaseConfig();
+      document.getElementById('input-gemini-key').value = localStorage.getItem(API_KEY_STORAGE) || '';
+      document.getElementById('select-gemini-model').value = localStorage.getItem(GEMINI_MODEL_STORAGE) || 'gemini-2.5-flash';
+
+      document.getElementById('fb-api-key').value = cfg.apiKey || '';
+      document.getElementById('fb-project-id').value = cfg.projectId || '';
+      document.getElementById('fb-auth-domain').value = cfg.authDomain || '';
+      document.getElementById('fb-storage-bucket').value = cfg.storageBucket || '';
+      document.getElementById('fb-messaging-sender-id').value = cfg.messagingSenderId || '';
+      document.getElementById('fb-app-id').value = cfg.appId || '';
+
+      document.getElementById('db-connection-summary').textContent = `Projeto ${cfg.projectId} (${cfg.authDomain})`;
+    }
+
+    // Cloud Boot & Realtime Listeners
+    async function connectFirebaseAndSync() {
       const statusText = document.getElementById('cloud-status-text');
       const statusDot = document.getElementById('cloud-status-dot');
+      const cfg = getFirebaseConfig();
 
-      const cached = await loadLocalCache();
-      if (cached && cached.length > 0) {
-        plants = cached;
-        renderPlantsGrid();
+      if (unsubscribePlants) {
+        unsubscribePlants();
+        unsubscribePlants = null;
+      }
+      if (unsubscribeVessels) {
+        unsubscribeVessels();
+        unsubscribeVessels = null;
       }
 
-      onAuthStateChanged(auth, async (user) => {
-        if (!user) {
-          try {
-            await signInAnonymously(auth);
-          } catch (err) {
-            console.error('Erro na autenticação anônima:', err);
-            statusText.textContent = 'Offline';
-            statusDot.classList.add('offline');
-            if (plants.length === 0) {
-              plants = getStarterPlants();
-              renderPlantsGrid();
-            }
-          }
-          return;
+      try {
+        if (firebaseApp) {
+          await deleteApp(firebaseApp);
+          firebaseApp = null;
         }
+        firebaseApp = initializeApp(cfg, `app_${Date.now()}`);
+        auth = getAuth(firebaseApp);
+        db = getFirestore(firebaseApp);
+        plantsCollectionRef = collection(db, 'plants');
+        vesselsCollectionRef = collection(db, 'vessels');
 
-        statusText.textContent = 'Nuvem';
-        statusDot.classList.remove('offline');
-
-        try {
-          const initialSnap = await getDocs(plantsCollectionRef);
-          if (initialSnap.empty) {
-            const seed = cached && cached.length > 0 ? cached : getStarterPlants();
-            plants = seed;
-            renderPlantsGrid();
-            await syncAllPlantsToCloud(seed);
-          }
-        } catch (err) {
-          console.error('Erro ao checar coleção inicial:', err);
-        }
-
-        if (unsubscribeSnapshot) unsubscribeSnapshot();
-        unsubscribeSnapshot = onSnapshot(
-          plantsCollectionRef,
-          (snapshot) => {
-            const cloudPlants = [];
-            snapshot.forEach((docSnap) => {
-              cloudPlants.push(docSnap.data());
-            });
-
-            if (cloudPlants.length > 0) {
-              cloudPlants.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR'));
-              plants = cloudPlants;
-              saveLocalCache(plants);
-              renderPlantsGrid();
-              if (activePlantId && document.getElementById('modal-plant-detail').classList.contains('open')) {
-                renderDetailModal(activePlantId);
+        onAuthStateChanged(auth, async (user) => {
+          if (!user) {
+            try {
+              await signInAnonymously(auth);
+            } catch (err) {
+              console.error('Erro na autenticação anônima:', err);
+              statusText.textContent = 'Offline';
+              statusDot.classList.add('offline');
+              if (plants.length === 0) {
+                plants = getStarterPlants();
+                vessels = getStarterVessels(plants);
+                renderPlantsGrid();
+                renderVesselsGrid();
               }
             }
-          },
-          (err) => {
-            console.error('Erro no listener em tempo real:', err);
-            statusText.textContent = 'Pausado';
-            statusDot.classList.add('offline');
+            return;
           }
-        );
-      });
+
+          statusText.textContent = 'Nuvem';
+          statusDot.classList.remove('offline');
+
+          try {
+            const initialPlantsSnap = await getDocs(plantsCollectionRef);
+            const initialVesselsSnap = await getDocs(vesselsCollectionRef);
+
+            if (initialPlantsSnap.empty && plants.length === 0) {
+              const seedPlants = getStarterPlants();
+              const seedVessels = getStarterVessels(seedPlants);
+              plants = seedPlants;
+              vessels = seedVessels;
+              renderPlantsGrid();
+              renderVesselsGrid();
+              await syncAllToCloud();
+            } else if (initialVesselsSnap.empty && vessels.length === 0 && plants.length > 0) {
+              vessels = getStarterVessels(plants);
+              renderVesselsGrid();
+              for (const v of vessels) {
+                await syncSingleVesselToCloud(v);
+              }
+            }
+          } catch (err) {
+            console.error('Erro ao checar coleções iniciais:', err);
+          }
+
+          unsubscribePlants = onSnapshot(
+            plantsCollectionRef,
+            (snapshot) => {
+              const cloudPlants = [];
+              snapshot.forEach((docSnap) => cloudPlants.push(docSnap.data()));
+
+              if (cloudPlants.length > 0) {
+                cloudPlants.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR'));
+                plants = cloudPlants;
+                saveLocalCache();
+                renderPlantsGrid();
+                if (currentView === 'vessels') renderVesselsGrid();
+                if (activePlantId && document.getElementById('modal-plant-detail').classList.contains('open')) {
+                  renderDetailModal(activePlantId);
+                }
+              }
+            },
+            (err) => {
+              console.error('Erro no listener de plantas:', err);
+              statusText.textContent = 'Pausado';
+              statusDot.classList.add('offline');
+            }
+          );
+
+          unsubscribeVessels = onSnapshot(
+            vesselsCollectionRef,
+            (snapshot) => {
+              const cloudVessels = [];
+              snapshot.forEach((docSnap) => cloudVessels.push(docSnap.data()));
+
+              if (cloudVessels.length > 0) {
+                cloudVessels.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR'));
+                vessels = cloudVessels;
+                saveLocalCache();
+                if (currentView === 'vessels') renderVesselsGrid();
+                renderPlantsGrid();
+              }
+            },
+            (err) => {
+              console.error('Erro no listener de vasos:', err);
+            }
+          );
+        });
+      } catch (err) {
+        console.error('Erro ao inicializar Firebase:', err);
+        statusText.textContent = 'Erro DB';
+        statusDot.classList.add('offline');
+      }
+    }
+
+    async function initApp() {
+      const cached = await loadLocalCache();
+      if (cached.plants && cached.plants.length > 0) {
+        plants = cached.plants;
+        vessels = cached.vessels && cached.vessels.length > 0 ? cached.vessels : getStarterVessels(plants);
+        renderPlantsGrid();
+        renderVesselsGrid();
+      }
+      populateApiFields();
+      await connectFirebaseAndSync();
     }
 
     // Event Wiring
@@ -1823,15 +2573,40 @@
         });
       }
 
-      document.getElementById('btn-open-new').addEventListener('click', () => openPlantFormModal());
+      document.getElementById('main-nav').addEventListener('click', (e) => {
+        const tab = e.target.closest('.nav-tab');
+        if (tab) switchView(tab.dataset.view);
+      });
+
+      document.getElementById('btn-top-action').addEventListener('click', () => {
+        if (currentView === 'vessels') {
+          openVesselFormModal();
+        } else {
+          openPlantFormModal();
+        }
+      });
+
+      document.getElementById('btn-open-new-vessel').addEventListener('click', () => openVesselFormModal());
+
+      // Plant form modal
       document.getElementById('btn-close-form').addEventListener('click', () => {
         document.getElementById('modal-plant-form').classList.remove('open');
       });
       document.getElementById('btn-cancel-form').addEventListener('click', () => {
         document.getElementById('modal-plant-form').classList.remove('open');
       });
-      document.getElementById('plant-form').addEventListener('submit', handleFormSubmit);
+      document.getElementById('plant-form').addEventListener('submit', handlePlantFormSubmit);
 
+      // Vessel form modal
+      document.getElementById('btn-close-vessel-form').addEventListener('click', () => {
+        document.getElementById('modal-vessel-form').classList.remove('open');
+      });
+      document.getElementById('btn-cancel-vessel-form').addEventListener('click', () => {
+        document.getElementById('modal-vessel-form').classList.remove('open');
+      });
+      document.getElementById('vessel-form').addEventListener('submit', handleVesselFormSubmit);
+
+      // Plants grid actions
       document.getElementById('plants-grid').addEventListener('click', (e) => {
         const trigger = e.target.closest('[data-action]');
         if (!trigger) return;
@@ -1843,6 +2618,29 @@
         if (action === 'open-detail') renderDetailModal(id);
       });
 
+      // Vessels grid actions
+      document.getElementById('vessels-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-vessel-action]');
+        if (!btn) return;
+        const act = btn.dataset.vesselAction;
+        const vesselId = btn.dataset.vesselId;
+        const plantId = btn.dataset.plantId;
+
+        if (act === 'water-plant' && plantId) registerCareEvent(plantId, 'water');
+        if (act === 'open-plant' && plantId) {
+          switchView('plants');
+          renderDetailModal(plantId);
+        }
+        if (act === 'edit' && vesselId) {
+          const v = vessels.find((item) => item.id === vesselId);
+          if (v) openVesselFormModal(v);
+        }
+        if (act === 'delete' && vesselId) {
+          handleDeleteVessel(vesselId);
+        }
+      });
+
+      // Filter & search
       document.getElementById('filter-tabs').addEventListener('click', (e) => {
         const tab = e.target.closest('.filter-tab');
         if (!tab) return;
@@ -1857,6 +2655,7 @@
         renderPlantsGrid();
       });
 
+      // Detail modal
       document.getElementById('btn-close-detail').addEventListener('click', () => {
         document.getElementById('modal-plant-detail').classList.remove('open');
       });
@@ -1886,19 +2685,48 @@
       document.getElementById('btn-delete-plant').addEventListener('click', handleDeleteCurrentPlant);
       document.getElementById('btn-run-gemini').addEventListener('click', handleGeminiEvaluate);
 
-      // Settings / Backup Modal
-      document.getElementById('btn-open-settings').addEventListener('click', () => {
-        document.getElementById('input-gemini-key').value = localStorage.getItem(API_KEY_STORAGE) || '';
-        document.getElementById('modal-settings').classList.add('open');
-      });
-      document.getElementById('btn-close-settings').addEventListener('click', () => {
-        document.getElementById('modal-settings').classList.remove('open');
-      });
-      document.getElementById('btn-save-gemini-key').addEventListener('click', () => {
+      // API & DB tab controls
+      document.getElementById('btn-save-gemini-config').addEventListener('click', () => {
         const key = document.getElementById('input-gemini-key').value.trim();
+        const model = document.getElementById('select-gemini-model').value;
         localStorage.setItem(API_KEY_STORAGE, key);
-        showToast('Chave da API salva neste navegador');
+        localStorage.setItem(GEMINI_MODEL_STORAGE, model);
+        showToast('Configuração do Gemini salva');
       });
+
+      document.getElementById('btn-save-fb-config').addEventListener('click', async () => {
+        const updatedCfg = {
+          ...DEFAULT_FIREBASE_CONFIG,
+          apiKey: document.getElementById('fb-api-key').value.trim(),
+          projectId: document.getElementById('fb-project-id').value.trim(),
+          authDomain: document.getElementById('fb-auth-domain').value.trim(),
+          storageBucket: document.getElementById('fb-storage-bucket').value.trim(),
+          messagingSenderId: document.getElementById('fb-messaging-sender-id').value.trim(),
+          appId: document.getElementById('fb-app-id').value.trim()
+        };
+        if (!updatedCfg.apiKey || !updatedCfg.projectId) {
+          showToast('Preencha API Key e Project ID');
+          return;
+        }
+        saveFirebaseConfig(updatedCfg);
+        populateApiFields();
+        await connectFirebaseAndSync();
+        showToast('Conexão com Google Database atualizada');
+      });
+
+      document.getElementById('btn-reset-fb-config').addEventListener('click', async () => {
+        localStorage.removeItem(FB_CONFIG_STORAGE);
+        populateApiFields();
+        await connectFirebaseAndSync();
+        showToast('Configuração padrão restaurada');
+      });
+
+      document.getElementById('btn-reconnect-db').addEventListener('click', async () => {
+        await connectFirebaseAndSync();
+        await syncAllToCloud();
+        showToast('Banco sincronizado');
+      });
+
       document.getElementById('btn-export-json').addEventListener('click', handleExportJSON);
       document.getElementById('input-import-json').addEventListener('change', handleImportJSON);
 
